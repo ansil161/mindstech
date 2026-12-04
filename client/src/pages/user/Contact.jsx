@@ -8,6 +8,7 @@ import { whenReady } from '../../utils/pageReveal';
 import { useRegion } from '../../context/RegionContext.jsx';
 import { getPublicRegionData } from '../../api/regionApi.js';
 import { useDynamicTranslation } from '../../hooks/useDynamicTranslation';
+import { getBrand } from '../../constants/products.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,7 +68,14 @@ const Contact = () => {
     if (s && slugSubject[s]) {
       setSubject(slugSubject[s]);
     }
-  }, [searchParams]);
+    // From a brand page's "Contact us for more information" button.
+    const brand = getBrand(searchParams.get('brand') || '');
+    if (brand) {
+      setMsg((current) =>
+        current || t('contact.form.brand_msg', 'I would like more information about {{brand}}.', { brand: brand.name })
+      );
+    }
+  }, [searchParams, t]);
 
   useEffect(() => {
     let cancelled = false;

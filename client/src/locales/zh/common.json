@@ -622,6 +622,7 @@
       "line2": "联系我们。"
     },
     "form": {
+      "brand_msg": "我想了解更多关于 {{brand}} 的信息。",
       "name": "姓名",
       "name_ph": "你的名字",
       "phone": "电话",
@@ -1213,6 +1214,7 @@
     }
   },
   "products": {
+    "contact_cta": "联系我们了解更多信息",
     "hero": {
       "aria": "Our product catalogue",
       "label": "产品",

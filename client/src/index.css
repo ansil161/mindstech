@@ -10695,7 +10695,7 @@ footer {
   text-wrap: pretty;
 }
 
-/* Regions and website, under the about text in the same column. */
+/* Regions and the contact button, under the about text in the same column. */
 .pb-facts {
   grid-column: 2;
   display: flex;
@@ -10719,18 +10719,8 @@ footer {
   color: var(--grey);
 }
 
-.pb-site {
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--white);
-  border-bottom: 1px solid var(--red);
-  padding-bottom: 2px;
-  transition: color .3s;
-}
-
-.pb-site:hover {
-  color: var(--red);
+.pb-facts .pb-contact {
+  margin-top: 4px;
 }
 
 @media (max-width: 1100px) {

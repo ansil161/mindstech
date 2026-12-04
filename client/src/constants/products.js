@@ -1,4 +1,4 @@
-import { SOLUTION_BRANDS, BRAND_WEBSITES, ALL_BRAND_REGIONS } from './solutionBrands.js';
+import { SOLUTION_BRANDS, ALL_BRAND_REGIONS } from './solutionBrands.js';
 
 /**
  * Product catalogue: the ten application categories and the brand registry
@@ -115,8 +115,7 @@ export const PRODUCT_CATEGORIES = [
  * `cat`        `/partners` filter group (displays | audio | broadcast | collab | infra)
  * `descKey`    i18n key for the one-line partner-card description
  * `categories` application categories this brand appears under on `/products`
- * `solutions`  `/solutions/:slug` verticals this brand contributes to, and
- * `url`, `regions`: all three filled in below from solutionBrands.js (the
+ * `solutions`, `regions`  filled in below from solutionBrands.js (the
  *              Solutions and Brands sheet), not written per brand here
  * `families`   product families shown on `/products/:slug`
  */
@@ -724,9 +723,10 @@ export const BRANDS = [
   },
 ];
 
-// Cross-links from the Solutions and Brands sheet (solutionBrands.js):
-// the verticals each brand appears in, in the site's vertical order; its
-// website; and the regions that carry it for at least one vertical.
+// Cross-links from the Solutions and Brands sheet (solutionBrands.js): the
+// verticals each brand appears in, in the site's vertical order, and the
+// regions that carry it for at least one vertical. Manufacturer websites are
+// deliberately not linked: brand pages send visitors to the contact form.
 BRANDS.forEach((brand) => {
   const solutions = [];
   const regions = new Set();
@@ -738,7 +738,6 @@ BRANDS.forEach((brand) => {
   });
   brand.solutions = solutions;
   brand.regions = ['india', 'middle-east', 'africa', 'europe'].filter((r) => regions.has(r));
-  brand.url = BRAND_WEBSITES[brand.slug] || null;
 });
 
 /** `/partners` filter groups, kept here beside the `cat` values they filter. */

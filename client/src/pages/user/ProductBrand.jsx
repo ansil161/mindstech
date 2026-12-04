@@ -118,21 +118,20 @@ const ProductBrand = () => {
       <section className="pb-about">
         <span className="label label--red">{t('products.about_label', 'The manufacturer')}</span>
         <p className="pb-about-body reveal">{t(`products.brands.${brand.slug}.about`, brand.about)}</p>
-        {(brand.regions.length > 0 || brand.url) && (
-          <div className="pb-facts reveal">
+        <div className="pb-facts reveal">
             {brand.regions.length > 0 && (
               <p className="pb-regions">
                 <span>{t('products.available_in', 'Available in')}</span>
                 {brand.regions.map((r) => t(`navbar.regions.${r.replace(/-/g, '_')}`, r)).join(' · ')}
               </p>
             )}
-            {brand.url && (
-              <a className="pb-site" href={brand.url} target="_blank" rel="noopener noreferrer">
-                {t('products.visit_website', 'Visit website')} <span aria-hidden="true">↗</span>
-              </a>
-            )}
+            <Button to={`/contact?brand=${brand.slug}`} solid className="pb-contact">
+              <span>{t('products.contact_cta', 'Contact us for more information')}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </Button>
           </div>
-        )}
       </section>
 
       <div className="rule" />
@@ -226,7 +225,7 @@ const ProductBrand = () => {
           </h2>
           <div className="cta-row reveal">
             <div className="cta-actions">
-              <Button to="/contact" className="btn btn--solid">
+              <Button to={`/contact?brand=${brand.slug}`} className="btn btn--solid">
                 <span>{t('products.cta.btn1', 'Ask for a specification')}</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M7 17L17 7M9 7h8v8" />

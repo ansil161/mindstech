@@ -615,6 +615,7 @@
       "line2": "Nehmen Sie Kontakt auf."
     },
     "form": {
+      "brand_msg": "Ich hätte gerne weitere Informationen zu {{brand}}.",
       "name": "Name",
       "name_ph": "Ihr Name",
       "phone": "Telefon",
@@ -1206,6 +1207,7 @@
     }
   },
   "products": {
+    "contact_cta": "Kontaktieren Sie uns für weitere Informationen",
     "hero": {
       "aria": "Our product catalogue",
       "label": "Produkte",

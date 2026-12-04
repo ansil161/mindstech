@@ -615,6 +615,7 @@
       "line2": "تواصل معنا."
     },
     "form": {
+      "brand_msg": "أرغب في الحصول على مزيد من المعلومات حول {{brand}}.",
       "name": "اسم",
       "name_ph": "اسمك",
       "phone": "هاتف",
@@ -1206,6 +1207,7 @@
     }
   },
   "products": {
+    "contact_cta": "تواصل معنا لمزيد من المعلومات",
     "hero": {
       "aria": "Our product catalogue",
       "label": "المنتجات",

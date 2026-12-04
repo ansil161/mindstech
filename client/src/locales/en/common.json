@@ -589,6 +589,7 @@
       "line2": "Get in touch."
     },
     "form": {
+      "brand_msg": "I would like more information about {{brand}}.",
       "name": "Name",
       "name_ph": "Your name",
       "phone": "Phone",
@@ -1180,6 +1181,7 @@
     }
   },
   "products": {
+    "contact_cta": "Contact us for more information",
     "hero": {
       "aria": "Our product catalogue",
       "label": "Products",
