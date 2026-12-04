@@ -1,3 +1,5 @@
+import { SOLUTION_BRANDS, BRAND_WEBSITES, ALL_BRAND_REGIONS } from './solutionBrands.js';
+
 /**
  * Product catalogue: the ten application categories and the brand registry
  * behind `/products` and `/products/:brand`.
@@ -9,7 +11,7 @@
  * families. That is the right model for a distributor: a specifier arrives
  * knowing the room they have to fill, not the manufacturer they want. This file
  * reproduces that structure in English and hangs it off the brands Mindstec
- * actually carries (the same twenty-five as `/partners`).
+ * actually carries (the same thirty-four as `/partners`).
  *
  * `/solutions` answers "what should this space do"; `/products` answers "whose
  * hardware does it". `solutions` on each brand is the cross-link between them.
@@ -17,7 +19,7 @@
  * ── One registry, two pages ─────────────────────────────────────────────────
  * `BRANDS` is also what `/partners` renders. The logo paths and the partner
  * filter category (`cat`) used to be a second copy of this list inside
- * Partners.jsx; two lists of the same twenty-five brands drift the moment one
+ * Partners.jsx; two lists of the same brands drift the moment one
  * brand is added. `cat` and `descKey` exist for that page, `categories`,
  * `families`, `about` and `solutions` for this one.
  *
@@ -113,7 +115,9 @@ export const PRODUCT_CATEGORIES = [
  * `cat`        `/partners` filter group (displays | audio | broadcast | collab | infra)
  * `descKey`    i18n key for the one-line partner-card description
  * `categories` application categories this brand appears under on `/products`
- * `solutions`  `/solutions/:slug` verticals this brand contributes to
+ * `solutions`  `/solutions/:slug` verticals this brand contributes to, and
+ * `url`, `regions`: all three filled in below from solutionBrands.js (the
+ *              Solutions and Brands sheet), not written per brand here
  * `families`   product families shown on `/products/:slug`
  */
 export const BRANDS = [
@@ -128,7 +132,6 @@ export const BRANDS = [
     about:
       'Avocor builds interactive flat panels designed around the platforms people already meet on, rather than around a proprietary whiteboard. The range spans huddle-room sizes up to large-format teaching surfaces, with native Teams and Zoom room variants and the accessories to hang, connect and manage them.',
     categories: ['meeting-collaboration', 'education'],
-    solutions: ['conferencing-collaboration', 'immersive-experience'],
     families: [
       ['Interactive flat panels', 'Touch displays from huddle-room to lecture-theatre sizes, with anti-glare glass, pen and palm rejection, and multi-user touch.'],
       ['Windows collaboration displays', 'Room systems certified for Microsoft Teams and Zoom, so the panel is the room rather than an accessory to it.'],
@@ -146,7 +149,6 @@ export const BRANDS = [
     about:
       'Christie Digital Systems is a global leader in advanced visual display technology, with a projection line that runs from meeting rooms to planetariums and a direct-view LED range built for continuous operation. Its processing and warping tools are what make multi-projector and mapped installations hold together.',
     categories: ['command-video-wall', 'events-exhibition'],
-    solutions: ['immersive-experience', 'control-rooms-critical-environments', 'broadcast-production-streaming'],
     families: [
       ['Laser projection', 'Pure laser and laser phosphor projectors from installation to large-venue brightness, with long-life illumination and no lamp schedule.'],
       ['Direct-view LED', 'Indoor LED for control rooms, lobbies and studio backdrops, rated for the duty cycle those rooms actually run at.'],
@@ -165,7 +167,6 @@ export const BRANDS = [
     about:
       'Datapath has specialised in computer graphics and video wall display since 1982, covering hardware and driver software design in-house. Its expertise runs from single capture cards to complete video wall control systems, with offices in the UK, France and the United States and the engineering depth to take on large projects.',
     categories: ['command-video-wall', 'meeting-collaboration', 'events-exhibition'],
-    solutions: ['control-rooms-critical-environments', 'immersive-experience', 'broadcast-production-streaming'],
     families: [
       ['Graphics cards', 'Multi-display output for control rooms, video walls and high-end signage — PCI and PCIe, supporting HD, SD, DVI and RGB overlay, up to four 1920 × 1200 outputs.'],
       ['Video capture cards', 'High-end and standard-definition capture with audio on selected models: single and dual-link DVI, 3G-SDI, RGB, component YPbPr, composite and S-Video, for streaming, medical imaging, machine vision and wall display.'],
@@ -184,7 +185,6 @@ export const BRANDS = [
     about:
       'Polywall is video wall management software written for the people who sit in front of the wall rather than the people who commissioned it. Sources, layouts and alarms are arranged as presets an operator can recall in one action, across walls of any size and mixed source types.',
     categories: ['command-video-wall'],
-    solutions: ['control-rooms-critical-environments'],
     families: [
       ['Wall management', 'Any source on any part of the wall, at any size, arranged from a drag-and-drop canvas rather than a configuration file.'],
       ['Layouts & presets', 'Saved scenes per shift, per incident or per operator, recalled in a single action.'],
@@ -203,7 +203,6 @@ export const BRANDS = [
     about:
       'Magnum makes the connectivity that sits where people actually sit: table boxes, cable retractors, power and data modules that combine AV signal with power and stay serviceable after the furniture is installed.',
     categories: ['meeting-collaboration', 'display-mounting'],
-    solutions: ['conferencing-collaboration'],
     families: [
       ['Table connection boxes', 'Flush, pop-up and under-table enclosures combining HDMI, USB-C, network and power in one plate.'],
       ['Cable retractors', 'Managed cable returns that keep a boardroom table tidy between meetings without loose leads in a drawer.'],
@@ -221,7 +220,6 @@ export const BRANDS = [
     about:
       'Sonance invented the in-wall loudspeaker and still leads architectural audio: in-wall, in-ceiling, invisible and landscape ranges, with the amplification and distribution to drive them. The design brief is always the same — the room sounds finished and the hardware disappears into it.',
     categories: ['hospitality-real-estate', 'smart-home', 'meeting-collaboration', 'retail-chain-store', 'events-exhibition'],
-    solutions: ['hospitality-guest-experience', 'conferencing-collaboration', 'immersive-experience'],
     families: [
       ['In-wall & in-ceiling', 'Architectural loudspeakers that finish flush with the surface, from background music to full-range performance.'],
       ['Invisible series', 'Speakers plastered into the wall or ceiling and painted over, for spaces where no visible grille is acceptable.'],
@@ -240,7 +238,6 @@ export const BRANDS = [
     about:
       'Radio Design Labs builds the small, reliable modules that make a professional audio system work: format conversion, level matching, distribution, mixing and control, in rack, wall and under-table formats. They are the parts that turn a set of specified boxes into a system that passes commissioning.',
     categories: ['hospitality-real-estate', 'media-distribution-signage', 'meeting-collaboration'],
-    solutions: ['hospitality-guest-experience', 'broadcast-production-streaming'],
     families: [
       ['Format converters & interfaces', 'Balanced and unbalanced conversion, level matching and isolation between anything and anything else.'],
       ['Distribution amplifiers', 'Audio distribution and mixing modules for paging, background music and multi-zone systems.'],
@@ -259,7 +256,6 @@ export const BRANDS = [
     about:
       'Amino specialises in media and entertainment delivery: IPTV and Android TV endpoints, device management and the cloud services behind them, deployed by operators, hotels and enterprise venues that need a managed estate rather than a shelf of consumer boxes.',
     categories: ['media-distribution-signage', 'hospitality-real-estate', 'retail-chain-store'],
-    solutions: ['digital-signage-dooh', 'hospitality-guest-experience', 'broadcast-production-streaming'],
     families: [
       ['IPTV endpoints', 'Managed set-top and stick devices for guest room, venue and enterprise television over the existing network.'],
       ['Android TV devices', 'Certified Android TV endpoints where the estate needs an app ecosystem alongside linear channels.'],
@@ -278,7 +274,6 @@ export const BRANDS = [
     about:
       'SalrayWorks builds compact broadcast cameras for the positions a full-size body cannot reach — POV heads, box cameras and specialty rigs, with the CCUs and control to keep them matched to the main camera chain.',
     categories: ['media-distribution-signage', 'events-exhibition'],
-    solutions: ['broadcast-production-streaming'],
     families: [
       ['POV & mini cameras', 'Compact heads for rigged positions, robotics and tight mounts, colour-matched to the main chain.'],
       ['Box cameras', 'Studio and OB box cameras with interchangeable lenses and standard broadcast interfaces.'],
@@ -296,7 +291,6 @@ export const BRANDS = [
     about:
       'Telycam makes PTZ and fixed conferencing cameras across the range of room sizes, with NDI, SDI, HDMI and USB output and auto-framing that keeps participants in shot without an operator.',
     categories: ['meeting-collaboration', 'education', 'events-exhibition'],
-    solutions: ['conferencing-collaboration', 'broadcast-production-streaming'],
     families: [
       ['PTZ cameras', 'Optical-zoom pan-tilt-zoom cameras for boardrooms, lecture theatres and streamed events.'],
       ['Conferencing cameras', 'Fixed and ePTZ cameras with auto-framing and speaker tracking for huddle and mid-size rooms.'],
@@ -315,7 +309,6 @@ export const BRANDS = [
     about:
       'Humelab develops technology specifically for hospitality: in-room and public-area experiences, guest communication and the content management behind them, designed around how a property actually operates rather than adapted from a corporate product.',
     categories: ['hospitality-real-estate', 'media-distribution-signage', 'retail-chain-store'],
-    solutions: ['hospitality-guest-experience', 'digital-signage-dooh'],
     families: [
       ['In-room experience', 'Guest-facing interfaces for television, services and property information, branded per property.'],
       ['Guest communication', 'Messaging, wayfinding and event information delivered to the screens a guest already looks at.'],
@@ -333,7 +326,6 @@ export const BRANDS = [
     about:
       'Vizrt is the standard for real-time broadcast graphics and software-defined production, from on-air branding and data-driven graphics to virtual sets and full IP production workflows.',
     categories: ['media-distribution-signage', 'events-exhibition'],
-    solutions: ['broadcast-production-streaming'],
     families: [
       ['Real-time graphics', 'On-air branding, lower-thirds and data-driven graphics rendered live from a single template set.'],
       ['Virtual sets & AR', 'Virtual studio and augmented reality environments tracked to the camera in real time.'],
@@ -352,7 +344,6 @@ export const BRANDS = [
     about:
       'Lemco manufactures headend and signal-processing equipment: digital modulators, transmodulators, amplifiers and distribution for hotels, hospitals, marinas and residential developments that carry television over their own cabling.',
     categories: ['hospitality-real-estate', 'media-distribution-signage'],
-    solutions: ['hospitality-guest-experience', 'broadcast-production-streaming'],
     families: [
       ['Digital modulators', 'HDMI and IP sources converted to DVB-T, DVB-C or ISDB-T for distribution over existing coaxial infrastructure.'],
       ['Transmodulators', 'Satellite and terrestrial input transmodulated onto the house network with the channel line-up you want.'],
@@ -371,7 +362,6 @@ export const BRANDS = [
     about:
       'T1V builds interactive experiences for retail, exhibition, corporate, hospitality and education markets worldwide — from concept and custom hardware and software development through installation and support for the life of the product. The platform is patented multi-touch, multi-user software: several people work the same canvas at once, in person and remotely.',
     categories: ['meeting-collaboration', 'education', 'events-exhibition'],
-    solutions: ['conferencing-collaboration', 'immersive-experience'],
     families: [
       ['Collaboration software', 'Patented multi-touch, multi-user, multi-application software so a group shares one working canvas — standard across every T1V surface, and customisable to the deployment.'],
       ['Interactive walls', 'Large-format touch video walls that make public space active. The surface divides into zones, so an audience can drive it together or work independently on the same wall.'],
@@ -390,7 +380,6 @@ export const BRANDS = [
     about:
       'GOGET is a workspace management platform for hybrid working: desk and room booking, occupancy data and the signage that tells someone in the corridor whether the room they are standing outside is free.',
     categories: ['meeting-collaboration'],
-    solutions: ['conferencing-collaboration'],
     families: [
       ['Room & desk booking', 'Reservations from the calendar, the app or the panel outside the door, with no double-booked rooms.'],
       ['Scheduling panels', 'Door-mounted displays showing status at a glance and releasing a room nobody turned up to.'],
@@ -408,7 +397,6 @@ export const BRANDS = [
     about:
       'iPort turns a tablet into a fixed control surface: wall, surface and desk enclosures with inductive or wired charging, so the device that runs the room is always where it is meant to be and always charged.',
     categories: ['smart-home', 'hospitality-real-estate', 'display-mounting'],
-    solutions: ['hospitality-guest-experience', 'conferencing-collaboration'],
     families: [
       ['Wall enclosures', 'Flush in-wall tablet mounts with power, in finishes that suit a finished interior.'],
       ['Charging cases', 'Protective cases with inductive charging, so a control tablet is picked up and put back rather than plugged in.'],
@@ -426,7 +414,6 @@ export const BRANDS = [
     about:
       'Remote Technologies Incorporated was founded in 1992 and has built its business in the custom installation market, supported by dealer training through Advanced Control University and by the Integration Partner Program, which keeps RTI control working cleanly with equipment from across the industry. The range is sold exclusively through professional integrators.',
     categories: ['meeting-collaboration', 'command-video-wall', 'smart-home', 'hospitality-real-estate', 'lighting-control'],
-    solutions: ['conferencing-collaboration', 'control-rooms-critical-environments', 'hospitality-guest-experience', 'immersive-experience'],
     families: [
       ['Control processors', 'Central processors that hold the system logic, from a single room to a whole property.'],
       ['Handheld & in-wall controllers', 'Award-winning universal remotes and in-wall keypads and touch panels, matched to how the space is actually used.'],
@@ -446,7 +433,6 @@ export const BRANDS = [
     about:
       'SCT supplies interactive teaching and presentation technology for classrooms and training rooms, covering the surface, the software and the mounting as one specification.',
     categories: ['education', 'meeting-collaboration'],
-    solutions: ['conferencing-collaboration'],
     families: [
       ['Interactive surfaces', 'Touch panels and boards sized for classrooms and training rooms.'],
       ['Teaching software', 'Annotation, lesson delivery and screen sharing built for a teaching workflow.'],
@@ -464,7 +450,6 @@ export const BRANDS = [
     about:
       'Blustream develops AV distribution and signal management for installations of every scale — HDBaseT extension, matrix switching, AV over IP and the control integration around them. The product line is built so that a two-room job and a two-hundred-endpoint job are designed the same way.',
     categories: ['meeting-collaboration', 'command-video-wall', 'media-distribution-signage', 'hospitality-real-estate', 'education', 'smart-home', 'retail-chain-store'],
-    solutions: ['conferencing-collaboration', 'control-rooms-critical-environments', 'digital-signage-dooh', 'hospitality-guest-experience', 'broadcast-production-streaming', 'immersive-experience', 'information-and-communication-technology'],
     families: [
       ['HDBaseT extenders', 'Point-to-point video, audio, control and power over a single structured cable, at the distances a building actually needs.'],
       ['Matrix switching', 'Fixed and modular matrices with independent audio breakout and control integration.'],
@@ -484,7 +469,6 @@ export const BRANDS = [
     about:
       'NETGEAR AV builds high-performance networking for AV over IP: switches that arrive pre-profiled for the major AV protocols, so multicast, IGMP, QoS and PTP are configured correctly before the first stream rather than debugged after the first fault.',
     categories: ['command-video-wall', 'media-distribution-signage', 'meeting-collaboration'],
-    solutions: ['information-and-communication-technology', 'control-rooms-critical-environments', 'broadcast-production-streaming'],
     families: [
       ['AV-managed switches', 'Managed switches with AV protocol profiles applied from a menu, not from a command line.'],
       ['PoE++ infrastructure', 'Power budgets sized for cameras, panels and endpoints so the rack does not need a second power path.'],
@@ -503,7 +487,6 @@ export const BRANDS = [
     about:
       'Kordz manufactures professional cabling designed to be installed once and left in the wall: HDMI, structured copper and fibre with the tolerances, terminations and documentation an installation contract needs. It is the layer nobody sees and the first one blamed.',
     categories: ['meeting-collaboration', 'command-video-wall', 'media-distribution-signage', 'hospitality-real-estate', 'education', 'smart-home'],
-    solutions: ['information-and-communication-technology', 'conferencing-collaboration', 'control-rooms-critical-environments', 'digital-signage-dooh', 'hospitality-guest-experience', 'broadcast-production-streaming', 'immersive-experience'],
     families: [
       ['HDMI cable', 'Certified passive and active HDMI at the lengths installations actually run, with the bandwidth headroom to survive a source upgrade.'],
       ['Structured cable', 'Cat6A and shielded copper on reels, specified for AV-over-IP and PoE rather than for office data alone.'],
@@ -522,7 +505,6 @@ export const BRANDS = [
     about:
       'B-Tech AV Mounts is a globally recognised manufacturer of mounting for professional AV: video wall systems with micro-adjustment, display and projector mounts, floor and ceiling structures and speaker brackets. Mounting is usually the last thing specified and the first thing that delays a handover.',
     categories: ['display-mounting', 'command-video-wall', 'media-distribution-signage', 'hospitality-real-estate', 'education', 'events-exhibition', 'retail-chain-store'],
-    solutions: ['digital-signage-dooh', 'control-rooms-critical-environments', 'conferencing-collaboration', 'hospitality-guest-experience', 'broadcast-production-streaming', 'immersive-experience'],
     families: [
       ['Video wall mounts', 'Pop-out and micro-adjustable systems that let a panel be aligned and then serviced without dismantling its neighbours.'],
       ['Display mounts', 'Fixed, tilting and articulated wall mounts across the commercial panel sizes, with the load ratings documented.'],
@@ -541,7 +523,6 @@ export const BRANDS = [
     about:
       'MTC supplies collaboration and communication products that get content onto the room display without a cable hunt: wireless presentation, BYOD switching and the room hardware around them, for meeting rooms, classrooms and shared spaces.',
     categories: ['meeting-collaboration', 'education', 'command-video-wall', 'hospitality-real-estate', 'events-exhibition'],
-    solutions: ['conferencing-collaboration', 'control-rooms-critical-environments', 'hospitality-guest-experience', 'immersive-experience'],
     families: [
       ['Wireless presentation', 'Dongle and app-based screen sharing with multiple simultaneous presenters and a moderator view.'],
       ['BYOD switching', 'USB-C and HDMI switching that hands the room camera and microphone to whoever is presenting.'],
@@ -559,7 +540,6 @@ export const BRANDS = [
     about:
       'Sapling has spent more than two decades on synchronised timekeeping. Where a facility runs to the second — a control room, a hospital, a transport hub, a campus — every clock stays locked to the same source, over IP or over the building wiring, across sites and time zones.',
     categories: ['command-video-wall', 'education', 'media-distribution-signage'],
-    solutions: ['control-rooms-critical-environments', 'broadcast-production-streaming'],
     families: [
       ['IP clock systems', 'Clocks synchronised over the data network, with no separate clock cabling to install or maintain.'],
       ['Wireless & wired systems', 'Synchronised systems for buildings where new cable runs are not an option.'],
@@ -578,14 +558,190 @@ export const BRANDS = [
     about:
       'Wavex Touch builds interactive audio-visual products for collaboration and public display — touch surfaces, kiosks and the software behind them, specified for spaces where the public rather than a trained operator is doing the touching.',
     categories: ['meeting-collaboration', 'education', 'media-distribution-signage', 'retail-chain-store', 'events-exhibition', 'command-video-wall'],
-    solutions: ['conferencing-collaboration', 'digital-signage-dooh', 'immersive-experience', 'control-rooms-critical-environments'],
     families: [
       ['Interactive displays', 'Touch panels for meeting rooms and classrooms, with annotation and wireless sharing built in.'],
       ['Kiosks & totems', 'Free-standing interactive units for wayfinding, self-service and retail floors.'],
       ['Collaboration software', 'Whiteboarding and content sharing across the surfaces and the devices in the room.'],
     ],
   },
+  // ── Added from the Solutions and Brands sheet (2026) ──────────────────────
+  {
+    id: '26',
+    slug: 'atlasied',
+    name: 'AtlasIED',
+    cat: 'audio',
+    descKey: 'partners.brands.b26',
+    // Placeholder wordmark until the official logo is supplied: atlasied.com
+    // blocks automated downloads, so it could not be fetched.
+    img: '/assets/img/brands/atlasied-logo.svg',
+    blurb: 'Commercial audio, paging and mass notification.',
+    about:
+      'AtlasIED designs commercial audio and communication systems: loudspeakers, amplifiers and signal processing, IP-based paging and intercom, and emergency mass-notification platforms for airports, campuses, retail and offices.',
+    categories: ['hospitality-real-estate', 'retail-chain-store', 'education', 'meeting-collaboration'],
+    families: [
+      ['Loudspeakers', 'Ceiling, pendant, surface and horn loudspeakers for background music and paging in every kind of space.'],
+      ['Amplifiers & processing', 'Power amplifiers, mixer-amplifiers and DSP for multi-zone commercial systems.'],
+      ['IP paging & intercom', 'Network paging, intercom and scheduled messaging that run over the building’s IT network.'],
+      ['Mass notification', 'Emergency communication that reaches every zone, with priority over everything else.'],
+    ],
+  },
+  {
+    id: '27',
+    slug: 'aurora',
+    name: 'Aurora Multimedia',
+    cat: 'infra',
+    descKey: 'partners.brands.b27',
+    img: '/assets/img/brands/aurora-logo.png',
+    blurb: 'AV-over-IP, control and HDBaseT.',
+    about:
+      'Aurora Multimedia makes AV-over-IP transceivers in 10G and 1G, ReAX control processors and touch panels, and HDBaseT extension, so switching, distribution and control for a room or a building come from one platform.',
+    categories: ['meeting-collaboration', 'education', 'command-video-wall'],
+    families: [
+      ['AV-over-IP', '10G and 1G transceivers that carry video, audio and control over a standard network.'],
+      ['Control processors', 'ReAX control processors that run room and system automation.'],
+      ['Touch panels', 'Wall and table touch panels as the user interface for the room.'],
+      ['HDBaseT extension', 'Extenders and switchers for point-to-point video, audio and control.'],
+    ],
+  },
+  {
+    id: '28',
+    slug: 'bluefin',
+    name: 'Bluefin',
+    cat: 'displays',
+    descKey: 'partners.brands.b28',
+    img: '/assets/img/brands/bluefin-logo.png',
+    blurb: 'Custom digital displays and signage.',
+    about:
+      'Bluefin designs custom digital displays and signage, from bespoke screen formats to complete display solutions for retail, brand showcases, menu boards and public spaces.',
+    categories: ['media-distribution-signage', 'retail-chain-store', 'events-exhibition'],
+    families: [
+      ['Custom digital displays', 'Display shapes, sizes and housings built around the space rather than around a standard panel.'],
+      ['Digital signage displays', 'Commercial signage screens for retail, hospitality and public spaces.'],
+      ['Showcase displays', 'Displays for brand showcases, flagship stores and experience spaces.'],
+    ],
+  },
+  {
+    id: '29',
+    slug: 'cyviz',
+    name: 'Cyviz',
+    cat: 'displays',
+    descKey: 'partners.brands.b29',
+    img: '/assets/img/brands/cyviz-logo.svg',
+    blurb: 'Command, control and collaboration environments.',
+    about:
+      'Cyviz delivers high-impact command and control and collaboration environments: visualisation, signal management and control for operations centres, defence and government, and meeting spaces.',
+    categories: ['command-video-wall', 'meeting-collaboration'],
+    families: [
+      ['Command & control visualisation', 'Display and visualisation systems for operations centres that run around the clock.'],
+      ['Signal management & control', 'Switching, processing and control that put any source on any screen.'],
+      ['Collaboration environments', 'Meeting and briefing spaces built to the same standard as the control room.'],
+    ],
+  },
+  {
+    id: '30',
+    slug: 'horion',
+    name: 'Horion',
+    cat: 'collab',
+    descKey: 'partners.brands.b30',
+    img: '/assets/img/brands/horion-logo.svg',
+    blurb: 'Interactive flat panels for meeting and teaching.',
+    about:
+      'Horion makes interactive flat panels and LCD touch displays for meeting rooms, boardrooms and classrooms, with built-in collaboration and wireless sharing.',
+    categories: ['meeting-collaboration', 'education', 'media-distribution-signage'],
+    families: [
+      ['Interactive flat panels', 'Touch displays for whiteboarding, annotation and presentation.'],
+      ['Meeting-room displays', 'Large-format panels for boardrooms and huddle spaces, with wireless sharing.'],
+      ['Education displays', 'Interactive panels for classrooms and lecture spaces.'],
+    ],
+  },
+  {
+    id: '31',
+    slug: 'morbit',
+    name: 'Morbit',
+    cat: 'collab',
+    descKey: 'partners.brands.b31',
+    img: '/assets/img/brands/morbit-logo.svg',
+    blurb: 'Workspace intelligence and room booking.',
+    about:
+      'Morbit Studio is workspace-intelligence software: one view of every connected device, space and sensor across a building or an estate, with room and desk booking built on the same data.',
+    categories: ['meeting-collaboration'],
+    families: [
+      ['Room & desk booking', 'Booking for meeting rooms and desks, driven by how the spaces are actually used.'],
+      ['Device & space monitoring', 'One view of every connected device and space across sites.'],
+      ['Occupancy & sensor analytics', 'Sensor data turned into a picture of how the workplace is used.'],
+    ],
+  },
+  {
+    id: '32',
+    slug: 'ptz-optics',
+    name: 'PTZOptics',
+    cat: 'broadcast',
+    descKey: 'partners.brands.b32',
+    img: '/assets/img/brands/ptz-optics-logo.png',
+    blurb: 'PTZ cameras for streaming and production.',
+    about:
+      'PTZOptics makes PTZ cameras, controllers, software and accessories for professional video, live streaming, broadcast and Pro AV, from houses of worship to lecture capture.',
+    categories: ['events-exhibition', 'education', 'meeting-collaboration'],
+    families: [
+      ['PTZ cameras', 'Pan-tilt-zoom cameras with NDI, SDI, HDMI and USB outputs for streaming and production.'],
+      ['Camera controllers', 'Joystick controllers for operating several cameras live.'],
+      ['Software', 'Camera control and production software for streaming workflows.'],
+      ['Accessories', 'Mounts, cables and accessories to complete the camera system.'],
+    ],
+  },
+  {
+    id: '33',
+    slug: 'smartsign',
+    name: 'Smartsign',
+    cat: 'displays',
+    descKey: 'partners.brands.b33',
+    img: '/assets/img/brands/smartsign-logo.svg',
+    blurb: 'Digital signage software.',
+    about:
+      'Smartsign builds digital signage software, Smartsign Manager, for creating, scheduling and publishing content to screens across one site or many, including wayfinding and directories.',
+    categories: ['media-distribution-signage', 'retail-chain-store'],
+    families: [
+      ['Content management', 'Create and manage signage content from one web-based platform.'],
+      ['Scheduling & publishing', 'Plan when and where content plays, across every screen in the network.'],
+      ['Wayfinding & directories', 'Interactive directories and wayfinding for buildings and public spaces.'],
+    ],
+  },
+  {
+    id: '34',
+    slug: 'vitec',
+    name: 'VITEC',
+    cat: 'broadcast',
+    descKey: 'partners.brands.b34',
+    img: '/assets/img/brands/vitec-logo.png',
+    blurb: 'IPTV and video streaming, end to end.',
+    about:
+      'VITEC is an end-to-end video streaming provider: IPTV and enterprise video, encoders and decoders, digital signage and video walls for broadcast, government, enterprise, sports and entertainment.',
+    categories: ['media-distribution-signage', 'command-video-wall', 'hospitality-real-estate'],
+    families: [
+      ['IPTV & enterprise video', 'Live and on-demand video delivered across the enterprise network.'],
+      ['Encoders & decoders', 'Low-latency encoding and decoding for contribution and distribution.'],
+      ['Digital signage', 'Signage delivered over the same video platform.'],
+      ['Video walls', 'Video wall control and processing for operations and public spaces.'],
+    ],
+  },
 ];
+
+// Cross-links from the Solutions and Brands sheet (solutionBrands.js):
+// the verticals each brand appears in, in the site's vertical order; its
+// website; and the regions that carry it for at least one vertical.
+BRANDS.forEach((brand) => {
+  const solutions = [];
+  const regions = new Set();
+  Object.entries(SOLUTION_BRANDS).forEach(([solSlug, rows]) => {
+    const row = rows.find((r) => r.brand === brand.slug);
+    if (!row) return;
+    solutions.push(solSlug);
+    row.regions.forEach((r) => regions.add(r));
+  });
+  brand.solutions = solutions;
+  brand.regions = ['india', 'middle-east', 'africa', 'europe'].filter((r) => regions.has(r));
+  brand.url = BRAND_WEBSITES[brand.slug] || null;
+});
 
 /** `/partners` filter groups, kept here beside the `cat` values they filter. */
 export const PARTNER_CATEGORY_CODES = ['all', 'displays', 'audio', 'broadcast', 'collab', 'infra'];
@@ -634,4 +790,23 @@ export function getRelatedBrands(slug) {
   const i = BRANDS.findIndex((brand) => brand.slug === slug);
   const from = i === -1 ? 0 : i;
   return [1, 2, 3].map((offset) => BRANDS[(from + offset) % BRANDS.length]);
+}
+
+/**
+ * The brands to show on `/solutions/:solSlug` for a region, split by role and
+ * sorted A–Z: `{ core: Brand[], featured: Brand[] }`. Global and Southeast Asia
+ * see every brand for the vertical; the regional sites only the brands the
+ * sheet marks for them.
+ */
+export function getSolutionBrands(solSlug, regionSlug) {
+  const rows = SOLUTION_BRANDS[solSlug] || [];
+  const showAll = !regionSlug || ALL_BRAND_REGIONS.includes(regionSlug);
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+  const pick = (role) =>
+    rows
+      .filter((r) => r.role === role && (showAll || r.regions.includes(regionSlug)))
+      .map((r) => BY_SLUG[r.brand])
+      .filter(Boolean)
+      .sort(byName);
+  return { core: pick('core'), featured: pick('featured') };
 }

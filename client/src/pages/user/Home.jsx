@@ -47,13 +47,13 @@ const PILLAR_MARKS = [
  * through i18n at `home.hero.stats.<key>.*`, so a locale that has not been
  * updated renders these rather than a raw key.
  *
- * Brand (25+) and project (973+) totals are kept in step with the stats band
+ * Brand (30+) and project (973+) totals are kept in step with the stats band
  * below, /products, /partners, /solutions and COMPANY_METRICS — change them
  * everywhere together. Years still differ (20+ here vs 15+ in the stats band).
  */
 const HERO_STATS = [
   { key: 'countries', value: '20+', label: 'Countries', sub: 'We operate in', icon: 'globe' },
-  { key: 'brands', value: '25+', label: 'Brands', sub: 'We represent', icon: 'building' },
+  { key: 'brands', value: '30+', label: 'Brands', sub: 'We represent', icon: 'building' },
   { key: 'projects', value: '973+', label: 'Projects', sub: 'Delivered', icon: 'chart' },
   { key: 'years', value: '20+', label: 'Years', sub: 'Of excellence', icon: 'shield' },
 ];
@@ -1213,7 +1213,7 @@ const Home = () => {
             <p className="desc">{t('home.stats.years_desc')}</p>
           </div>
           <div className="stat-cell reveal">
-            <div className="value"><span className="count" data-to="25">0</span><sup>+</sup></div>
+            <div className="value"><span className="count" data-to="30">0</span><sup>+</sup></div>
             <p className="desc">{t('home.stats.brands_desc')}</p>
           </div>
           <div className="stat-cell reveal">

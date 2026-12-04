@@ -118,6 +118,21 @@ const ProductBrand = () => {
       <section className="pb-about">
         <span className="label label--red">{t('products.about_label', 'The manufacturer')}</span>
         <p className="pb-about-body reveal">{t(`products.brands.${brand.slug}.about`, brand.about)}</p>
+        {(brand.regions.length > 0 || brand.url) && (
+          <div className="pb-facts reveal">
+            {brand.regions.length > 0 && (
+              <p className="pb-regions">
+                <span>{t('products.available_in', 'Available in')}</span>
+                {brand.regions.map((r) => t(`navbar.regions.${r.replace(/-/g, '_')}`, r)).join(' · ')}
+              </p>
+            )}
+            {brand.url && (
+              <a className="pb-site" href={brand.url} target="_blank" rel="noopener noreferrer">
+                {t('products.visit_website', 'Visit website')} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
       </section>
 
       <div className="rule" />

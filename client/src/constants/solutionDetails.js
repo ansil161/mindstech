@@ -11,7 +11,7 @@
  * needs a human sign-off, and they are grouped here so they are easy to find:
  *
  *   1. COMPANY_METRICS — the counter band. Aligned with the site-wide figures
- *      (973+ projects, 25+ brands, 8 offices) per the content review; the
+ *      (973+ projects, 30+ brands, 8 offices) per the content review; the
  *      unmeasured "99.99% system reliability" claim was removed. Keep these in
  *      step with the home page stats if the totals change.
  *
@@ -32,8 +32,8 @@
  */
 
 /**
- * The seven verticals, in the order Mindstec publishes them, and the source of
- * truth for `/solutions/:slug`.
+ * The nine verticals, in the order of the Solutions and Brands sheet, and the
+ * source of truth for `/solutions/:slug`.
  *
  * The slugs match the corporate site's own solution URLs
  * (mindstec.com/<region>/solution/<slug>/) so a link from a brochure, an old
@@ -43,13 +43,15 @@
  * LEGACY_SOLUTION_SLUGS below.
  */
 export const SOLUTION_ORDER = [
-  'information-and-communication-technology',
-  'hospitality-guest-experience',
+  'control-rooms-critical-environments',
+  'conferencing-collaboration',
   'immersive-experience',
   'broadcast-production-streaming',
   'digital-signage-dooh',
-  'control-rooms-critical-environments',
-  'conferencing-collaboration',
+  'professional-commercial-audio',
+  'hospitality-guest-experience',
+  'av-infrastructure',
+  'information-and-communication-technology',
 ];
 
 /**
@@ -86,7 +88,7 @@ export const PROCESS_STEPS = [
 export const COMPANY_METRICS = [
   { count: 973, suffix: '+', label: 'Projects delivered', desc: 'Installations supplied and supported to date, across all regions.' },
   { count: 8, suffix: '', label: 'Regional offices', desc: 'Across the Middle East, Africa, Asia, Europe and South America.' },
-  { count: 25, suffix: '+', label: 'Global brands', desc: 'Distributed under formal regional agreements.' },
+  { count: 30, suffix: '+', label: 'Global brands', desc: 'Distributed under formal regional agreements.' },
   { count: null, display: '24/7', label: 'Monitoring support', desc: 'Escalation paths that stay open outside business hours.' },
 ];
 
@@ -95,16 +97,13 @@ const SHARED_TRUST = ['Enterprise integration', 'Distributed across the GCC', '2
 
 const SOLUTIONS = {
   /**
-   * ICT is the newest vertical and the only one the corporate site lists with a
-   * single brand (Kordz). The brand list here adds the three other lines that
-   * are genuinely network/transport infrastructure in the portfolio — NETGEAR
-   * AV, Blustream and MTC — because a one-item "brands we distribute" row reads
-   * as a data error rather than as a curated list. Trim it back to Kordz alone
-   * if marketing wants strict parity with the corporate site.
+   * Networking & ICT. The slug keeps the corporate site's URL; the name follows
+   * the Solutions and Brands sheet. Brands for every vertical, including this
+   * one, come from solutionBrands.js.
    */
   'information-and-communication-technology': {
-    name: 'Information & Communication Technology',
-    title: 'Information &amp; <em>Communication Technology</em>',
+    name: 'Networking & ICT',
+    title: 'Networking &amp; <em>ICT</em>',
     kicker: 'The layer everything else runs on',
     intro:
       'Connectivity, efficiency and digital transformation for modern business environments. Networking infrastructure, secure communication systems, cloud technologies and data management platforms, integrated so operations and collaboration hold together — reliable data exchange, real-time communication and IT environments that scale across enterprises, campuses and public infrastructure. From structured cabling and unified communications to network management, every layer is specified for performance, security and flexibility.',
@@ -173,12 +172,10 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'workplace', name: 'Enterprise' },
-      { icon: 'education', name: 'Education' },
-      { icon: 'government', name: 'Government' },
-      { icon: 'healthcare', name: 'Healthcare' },
-      { icon: 'transport', name: 'Transport' },
-      { icon: 'utilities', name: 'Utilities' },
+      { icon: 'network', name: 'AV-over-IP network switching' },
+      { icon: 'regional', name: 'Enterprise Wi-Fi' },
+      { icon: 'education', name: 'Campus & outdoor wireless links' },
+      { icon: 'processing', name: 'Converged AV/IT networks' },
     ],
     cta: {
       label: 'Start a project',
@@ -187,8 +184,7 @@ const SOLUTIONS = {
       primary: { text: 'Get a quote', to: '/contact' },
       secondary: { text: 'See ICT brands', to: '/products' },
     },
-    brands: ['Kordz', 'NETGEAR AV', 'Blustream', 'MTC'],
-    next: 'hospitality-guest-experience',
+    next: 'control-rooms-critical-environments',
   },
   'digital-signage-dooh': {
     name: 'Digital Signage & DOOH',
@@ -261,12 +257,13 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'retail', name: 'Retail & malls' },
-      { icon: 'transport', name: 'Transportation' },
-      { icon: 'airport', name: 'Airports' },
-      { icon: 'hospitality', name: 'Hospitality' },
-      { icon: 'education', name: 'Education' },
-      { icon: 'healthcare', name: 'Healthcare' },
+      { icon: 'retail', name: 'Retail & shopping malls' },
+      { icon: 'workplace', name: 'Corporate communications' },
+      { icon: 'routing', name: 'Wayfinding & directories' },
+      { icon: 'hospitality', name: 'QSR menu boards' },
+      { icon: 'airport', name: 'Airports, metro & transport hubs' },
+      { icon: 'display', name: 'DOOH advertising networks' },
+      { icon: 'analytics', name: 'Banks & queue management' },
     ],
     cta: {
       label: 'Start a project',
@@ -275,8 +272,7 @@ const SOLUTIONS = {
       primary: { text: 'Scope my network', to: '/contact' },
       secondary: { text: 'See signage brands', to: '/partners' },
     },
-    brands: ['Amino', 'Humelab', 'Blustream', 'Kordz', 'Wavex', 'B-Tech'],
-    next: 'control-rooms-critical-environments',
+    next: 'professional-commercial-audio',
   },
 
   'control-rooms-critical-environments': {
@@ -350,12 +346,14 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'command', name: 'Command centres' },
-      { icon: 'surveillance', name: 'Surveillance' },
-      { icon: 'utilities', name: 'Utilities' },
-      { icon: 'energy', name: 'Oil & gas' },
-      { icon: 'transport', name: 'Transportation' },
-      { icon: 'government', name: 'Government' },
+      { icon: 'command', name: 'Command & control centres' },
+      { icon: 'government', name: 'Integrated Command & Control Centres (smart city ICCC)' },
+      { icon: 'network', name: 'Network & Security Operations Centres (NOC/SOC)' },
+      { icon: 'transport', name: 'Traffic & transport management' },
+      { icon: 'utilities', name: 'Utilities, energy & SCADA' },
+      { icon: 'surveillance', name: 'Public safety & emergency response' },
+      { icon: 'defense', name: 'Defence & government operations' },
+      { icon: 'airport', name: 'Time synchronisation for hospitals, airports & campuses' },
     ],
     cta: {
       label: 'Start a project',
@@ -364,7 +362,6 @@ const SOLUTIONS = {
       primary: { text: 'Request a design review', to: '/contact' },
       secondary: { text: 'See control room brands', to: '/partners' },
     },
-    brands: ['RTI', 'Datapath', 'Sapling', 'Blustream', 'Christie', 'Kordz', 'NETGEAR AV', 'MTC', 'Wavex', 'Polywall'],
     next: 'conferencing-collaboration',
   },
 
@@ -439,12 +436,12 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'workplace', name: 'Corporate' },
-      { icon: 'education', name: 'Education' },
-      { icon: 'government', name: 'Government' },
-      { icon: 'healthcare', name: 'Healthcare' },
-      { icon: 'defense', name: 'Defence' },
-      { icon: 'energy', name: 'Energy' },
+      { icon: 'workplace', name: 'Boardrooms' },
+      { icon: 'display', name: 'Meeting & huddle rooms' },
+      { icon: 'operator', name: 'Training rooms' },
+      { icon: 'education', name: 'Classrooms & lecture halls' },
+      { icon: 'broadcast', name: 'Hybrid meetings & video conferencing' },
+      { icon: 'analytics', name: 'Room & desk booking' },
     ],
     cta: {
       label: 'Start a project',
@@ -453,8 +450,7 @@ const SOLUTIONS = {
       primary: { text: 'Get a room standard', to: '/contact' },
       secondary: { text: 'See collaboration brands', to: '/partners' },
     },
-    brands: ['RTI', 'Sonance', 'Blustream', 'Kordz', 'T1V', 'MTC', 'Wavex', 'GoGet', 'B-Tech', 'Magnum'],
-    next: 'information-and-communication-technology',
+    next: 'immersive-experience',
   },
 
   'hospitality-guest-experience': {
@@ -528,12 +524,12 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'hospitality', name: 'Hotels & resorts' },
-      { icon: 'venue', name: 'Restaurants & bars' },
-      { icon: 'retail', name: 'Retail & leisure' },
-      { icon: 'stadium', name: 'Event venues' },
-      { icon: 'healthcare', name: 'Senior living' },
-      { icon: 'workplace', name: 'Serviced offices' },
+      { icon: 'hospitality', name: 'Hotel guest-room TV, IPTV & casting' },
+      { icon: 'operator', name: 'Guest-room & multi-room control' },
+      { icon: 'display', name: 'Lobby & public-area signage and audio' },
+      { icon: 'venue', name: 'Ballrooms & conference venues' },
+      { icon: 'source', name: 'Restaurants, bars & spas' },
+      { icon: 'regional', name: 'Serviced residences & resorts' },
     ],
     cta: {
       label: 'Start a project',
@@ -542,8 +538,7 @@ const SOLUTIONS = {
       primary: { text: 'Plan the property', to: '/contact' },
       secondary: { text: 'See hospitality brands', to: '/partners' },
     },
-    brands: ['Lemco', 'RTI', 'Sonance', 'Blustream', 'Kordz', 'MTC', 'RDL', 'B-Tech'],
-    next: 'immersive-experience',
+    next: 'av-infrastructure',
   },
 
   'broadcast-production-streaming': {
@@ -617,12 +612,12 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'broadcast', name: 'Broadcasters' },
-      { icon: 'stadium', name: 'Sport & venues' },
-      { icon: 'education', name: 'Education' },
-      { icon: 'government', name: 'Government' },
-      { icon: 'workplace', name: 'Corporate studios' },
-      { icon: 'venue', name: 'Houses of worship' },
+      { icon: 'broadcast', name: 'TV studios & newsrooms' },
+      { icon: 'stadium', name: 'Live events & sports production' },
+      { icon: 'venue', name: 'Houses of worship streaming' },
+      { icon: 'education', name: 'Lecture capture & e-learning' },
+      { icon: 'workplace', name: 'Corporate studios & webcasting' },
+      { icon: 'operator', name: 'Esports & content creation' },
     ],
     cta: {
       label: 'Start a project',
@@ -631,13 +626,12 @@ const SOLUTIONS = {
       primary: { text: 'Spec the chain', to: '/contact' },
       secondary: { text: 'See broadcast brands', to: '/partners' },
     },
-    brands: ['Datapath', 'Blustream', 'Kordz', 'RDL', 'B-Tech', 'Vizrt', 'SalrayWorks', 'Telycam'],
     next: 'digital-signage-dooh',
   },
 
   'immersive-experience': {
-    name: 'Immersive Experience',
-    title: 'Immersive <em>Experience</em>',
+    name: 'Immersive & Experiential',
+    title: 'Immersive &amp; <em>Experiential</em>',
     kicker: 'Spaces that hold an audience',
     intro:
       'Environments built to engage, inspire and hold an audience. Advanced audio-visual technologies, interactive displays and dynamic content turn ordinary spaces into highly engaging digital experiences — storytelling that runs across multiple touchpoints in museums, retail, corporate environments and public venues. Synchronised visuals, sound and real-time interactivity make the content land, and every element is specified to work together from concept to execution.',
@@ -706,12 +700,12 @@ const SOLUTIONS = {
       },
     ],
     industries: [
-      { icon: 'venue', name: 'Concert venues' },
-      { icon: 'stadium', name: 'Stadiums & arenas' },
-      { icon: 'retail', name: 'Brand experience' },
-      { icon: 'education', name: 'Museums & galleries' },
-      { icon: 'government', name: 'Civic events' },
-      { icon: 'hospitality', name: 'Hospitality events' },
+      { icon: 'display', name: 'Experience & customer briefing centres' },
+      { icon: 'education', name: 'Museums & heritage galleries' },
+      { icon: 'future', name: 'Science & visitor centres' },
+      { icon: 'retail', name: 'Brand showcases & flagship stores' },
+      { icon: 'venue', name: 'Exhibitions & pavilions' },
+      { icon: 'stadium', name: 'Theme parks & attractions' },
     ],
     cta: {
       label: 'Start a project',
@@ -720,8 +714,189 @@ const SOLUTIONS = {
       primary: { text: 'Build a kit list', to: '/contact' },
       secondary: { text: 'See event brands', to: '/partners' },
     },
-    brands: ['RTI', 'Datapath', 'Sonance', 'Blustream', 'Christie', 'Kordz', 'T1V', 'MTC', 'Wavex', 'B-Tech'],
     next: 'broadcast-production-streaming',
+  },
+  /**
+   * Added from the Solutions and Brands sheet (2026): AtlasIED, Sonance and
+   * RDL. Copy describes the category, not a named project.
+   */
+  'professional-commercial-audio': {
+    name: 'Professional & Commercial Audio',
+    title: 'Professional &amp; <em>Commercial Audio</em>',
+    kicker: 'Sound that carries the building',
+    intro:
+      'Background music, paging and voice evacuation for the spaces people pass through every day: airports, malls, restaurants, offices and places of worship. We supply the loudspeakers, amplification, processing and interfacing behind a commercial audio system, specified so that music sits at the right level in every zone and an announcement or emergency message is heard clearly everywhere it needs to be.',
+    fact: 'Transport · Retail · Workplace',
+    capsSide:
+      'Commercial audio is judged on two things: does the music sound right, and is the announcement understood. We specify for both.',
+    hero: {
+      src: '/assets/img/pexels-13141583-w1400.jpg',
+      alt: 'A darkened studio lounge lit in teal and orange with a reflective floor',
+    },
+    trust: ['Commercial audio specialists', ...SHARED_TRUST],
+    heroStats: [
+      { value: 'Zoned', label: 'Music & paging' },
+      { value: 'IP', label: 'Paging & intercom' },
+      { value: 'DSP', label: 'Tuned per space' },
+    ],
+    caps: [
+      ['Background music', 'Ceiling, pendant and surface loudspeakers with multi-zone amplification, so every area gets its own source and level.', '/assets/img/pexels-29870245-w1400.jpg', 'A dark stone-walled luxury hotel lounge with glowing cube lamps'],
+      ['Paging & voice evacuation', 'Zoned paging, scheduled and pre-recorded messages, and mass-notification systems that cut through the music when it matters.', '/assets/img/pexels-3402937-w1400.jpg', 'Tokyo street at night covered in glowing digital signs and screen facades'],
+      ['Amplification & DSP', 'Power amplifiers, mixer-amplifiers and processing tuned to the room, with the headroom to stay clean at peak level.', '/assets/img/unsplash-1492684223066-81342ee5ff30-w1100.jpg', 'Confetti falling over a concert crowd under stage lights'],
+      ['Interfacing & control', 'Mic preamps, format converters, level matching and wall controls: the modules that make the parts behave as one system.', '/assets/img/unsplash-1518770660439-4636190af475-w1400.jpg', 'Close-up of a circuit board with processors and capacitors'],
+    ],
+    showcase: {
+      label: 'In the field',
+      title: 'Every zone. <em>One</em> message.',
+      desc:
+        'A mall plays different music in the food court and the atrium, then needs both to carry the same announcement the moment it is triggered. Zoning, priority and intelligibility are designed together, not added at the end.',
+      src: '/assets/img/pexels-29870245-w1920.jpg',
+      alt: 'A dark stone-walled luxury hotel lounge with glowing cube lamps',
+      readouts: [
+        { value: 'Zoned', label: 'Sources & levels' },
+        { value: 'Priority', label: 'Paging over music' },
+        { value: 'Scheduled', label: 'Messages & chimes' },
+      ],
+    },
+    flow: [
+      { icon: 'source', title: 'Sources', desc: 'Music, microphones and messages' },
+      { icon: 'processing', title: 'Processing', desc: 'Mixing, EQ and priority' },
+      { icon: 'routing', title: 'Zoning', desc: 'Music and paging matrix' },
+      { icon: 'network', title: 'Amplification', desc: 'Power to every zone' },
+      { icon: 'venue', title: 'Loudspeakers', desc: 'Ceiling, pendant and surface' },
+      { icon: 'operator', title: 'Control', desc: 'Wall plates and schedules' },
+    ],
+    installations: [
+      {
+        name: 'Regional shopping mall',
+        industry: 'Retail',
+        challenge:
+          'Separate music for the atrium, the food court and the car park, with security needing to page any one zone, or all of them, instantly.',
+        solution:
+          'Multi-zone amplification with priority ducking in the DSP, paging stations at security and management, and wall controls for the common areas.',
+        products: ['Ceiling loudspeakers', 'Multi-zone amplifiers', 'DSP', 'Paging stations'],
+        src: '/assets/img/pexels-3402937-w1400.jpg',
+        alt: 'Tokyo street at night covered in glowing digital signs and screen facades',
+      },
+      {
+        name: 'Airport terminal',
+        industry: 'Transport',
+        challenge:
+          'Gate announcements that must be understood over crowd noise in a tall, reflective hall, without the whole terminal hearing every call.',
+        solution:
+          'Zoned paging with ambient-noise compensation, loudspeakers chosen for the ceiling height, and an emergency message path with priority over everything else.',
+        products: ['Zoned paging', 'Ambient noise sensing', 'Pendant loudspeakers', 'Mass notification'],
+        src: '/assets/img/unsplash-1486406146926-c627a92ad1ab-w1100.jpg',
+        alt: 'Dark glass office towers photographed from street level',
+      },
+    ],
+    industries: [
+      { icon: 'source', name: 'Background music' },
+      { icon: 'surveillance', name: 'Paging, voice evacuation & mass notification' },
+      { icon: 'airport', name: 'Airports & transport' },
+      { icon: 'retail', name: 'Retail & malls' },
+      { icon: 'hospitality', name: 'Restaurants & bars' },
+      { icon: 'workplace', name: 'Offices & campuses' },
+      { icon: 'venue', name: 'Places of worship' },
+    ],
+    cta: {
+      label: 'Start a project',
+      title: 'Sizing a <em>sound system</em>?',
+      desc: 'Send us the floor plan, the zones and what each one has to do: music, paging, evacuation. We come back with a loudspeaker layout, an amplifier schedule and a bill of materials.',
+      primary: { text: 'Get a quote', to: '/contact' },
+      secondary: { text: 'See audio brands', to: '/partners' },
+    },
+    next: 'hospitality-guest-experience',
+  },
+  /**
+   * Added from the Solutions and Brands sheet (2026): Kordz, B-Tech,
+   * Blustream, RTI, Sapling, Aurora, Magnum and Morbit.
+   */
+  'av-infrastructure': {
+    name: 'AV Infrastructure',
+    title: 'AV <em>Infrastructure</em>',
+    kicker: 'What every system stands on',
+    intro:
+      'Signal extension, switching, cabling, mounting and control: the infrastructure that connects every source to every display and keeps a room easy to run. HDMI, HDBaseT and USB-C extension, matrix and AV-over-IP switching, cabling and connectivity, display and video wall mounts, and the control and automation that ties them together, specified as one system so the parts that are usually an afterthought are designed in from the start.',
+    fact: 'Every room · Every vertical',
+    capsSide:
+      'The headline hardware gets the attention; the cable, the mount and the extender decide whether it works on day one.',
+    hero: {
+      src: '/assets/img/pexels-17323801-w1920.jpg',
+      alt: 'A row of server racks bathed in deep blue light',
+    },
+    trust: ['Infrastructure specialists', ...SHARED_TRUST],
+    heroStats: [
+      { value: '4K', label: 'Signal extension' },
+      { value: 'AV-over-IP', label: 'Switching' },
+      { value: 'Any-to-any', label: 'Routing' },
+    ],
+    caps: [
+      ['Signal extension & distribution', 'HDMI, HDBaseT and USB-C extenders, splitters and distribution amplifiers that carry video, audio and control over the distances real buildings need.', '/assets/img/unsplash-1518770660439-4636190af475-w1400.jpg', 'Close-up of a circuit board with processors and capacitors'],
+      ['Matrix switching & AV-over-IP', 'Fixed matrices for the room and AV-over-IP for the building, so any source can reach any display.', '/assets/img/unsplash-1558494949-ef010cbdcc31-w1100.jpg', 'Server racks with dense structured cabling in a dark room'],
+      ['Display & video wall mounting', 'Wall, ceiling, video wall and projector mounts engineered for the load, the alignment and the service access.', '/assets/img/pexels-33966530-w1100.jpg', 'Extreme close-up of an LED panel with rows of glowing pixels fading into darkness'],
+      ['Control & automation', 'Control processors, touch panels and keypads, so one press sets the room for the meeting, the lecture or the show.', '/assets/img/pexels-13323673-w1400.jpg', 'A dark-toned conference room with a wall-mounted display and leather chairs'],
+    ],
+    showcase: {
+      label: 'In the field',
+      title: 'Any source. <em>Any</em> screen.',
+      desc:
+        'A campus with hundreds of rooms needs every one of them to work the same way. Standardised extension, switching and mounting, with one control layout, make the next room a copy rather than a new design.',
+      src: '/assets/img/pexels-17323801-w1920.jpg',
+      alt: 'A row of server racks bathed in deep blue light',
+      readouts: [
+        { value: 'Standard', label: 'Room templates' },
+        { value: 'Any-to-any', label: 'Signal routing' },
+        { value: 'Tested', label: 'Before handover' },
+      ],
+    },
+    flow: [
+      { icon: 'source', title: 'Sources', desc: 'Laptops, players and cameras' },
+      { icon: 'routing', title: 'Extension', desc: 'HDMI, HDBaseT and USB-C' },
+      { icon: 'processing', title: 'Switching', desc: 'Matrix and AV-over-IP' },
+      { icon: 'display', title: 'Displays', desc: 'Mounted and aligned' },
+      { icon: 'operator', title: 'Control', desc: 'Panels and automation' },
+      { icon: 'analytics', title: 'Monitoring', desc: 'Status and remote support' },
+    ],
+    installations: [
+      {
+        name: 'University teaching estate',
+        industry: 'Education',
+        challenge:
+          'Hundreds of teaching rooms in a handful of sizes, each of which has to work the same way for a lecturer who walks in unannounced.',
+        solution:
+          'A standard kit per room size, covering extension, switching, mounts and one control layout, documented once and rolled out room by room.',
+        products: ['HDBaseT extension', 'Presentation switchers', 'Display mounts', 'Room control'],
+        src: '/assets/img/pexels-6476782-w900.jpg',
+        alt: 'A presenter pointing at a large projected chart in a dim training room',
+      },
+      {
+        name: 'Corporate headquarters',
+        industry: 'Enterprise',
+        challenge:
+          'Meeting rooms, a town hall and a lobby video wall, all needing to share sources across several floors.',
+        solution:
+          'AV-over-IP on a dedicated network, video wall mounts with fine adjustment for a seamless wall, and a single control interface across every space.',
+        products: ['AV-over-IP', 'Video wall mounts', 'Control processors', 'Cabling'],
+        src: '/assets/img/unsplash-1497366811353-6870744d04b2-w1400.jpg',
+        alt: 'A modern glass and concrete meeting room with a wall-mounted display',
+      },
+    ],
+    industries: [
+      { icon: 'routing', name: 'Signal extension & distribution (HDMI, HDBaseT, USB-C)' },
+      { icon: 'network', name: 'Matrix switching & AV-over-IP' },
+      { icon: 'source', name: 'Cabling & connectivity' },
+      { icon: 'display', name: 'Display, video wall & projector mounting' },
+      { icon: 'operator', name: 'Room & system control and automation' },
+    ],
+    cta: {
+      label: 'Start a project',
+      title: 'Specifying the <em>connections</em>?',
+      desc: 'Send us the room list and the source-to-display schedule. We come back with the extension, switching, mounting and control to match, and the cable schedule to build it.',
+      primary: { text: 'Get a quote', to: '/contact' },
+      secondary: { text: 'See infrastructure brands', to: '/partners' },
+    },
+    next: 'information-and-communication-technology',
   },
 };
 

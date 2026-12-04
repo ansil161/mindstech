@@ -7,9 +7,8 @@ import Button from '../../components/common/Button/Button.jsx';
 import SolutionIcon from '../../components/common/SolutionIcons/SolutionIcons.jsx';
 import NotFound from './NotFound.jsx';
 import { useTranslation } from 'react-i18next';
-import { useDynamicTranslation } from '../../hooks/useDynamicTranslation';
 import { useRegion } from '../../context/RegionContext.jsx';
-import { getPublicRegionSolutionBrands } from '../../api/regionApi.js';
+import { getSolutionBrands } from '../../constants/products.js';
 import {
   getSolution,
   getRelatedSolutions,
@@ -44,7 +43,9 @@ const ParticleWave = lazy(() => import('../../components/common/ParticleWave/Par
  * The ask comes before the onward links on purpose: "related solutions" is an
  * invitation to leave, so anything placed after it is read by fewer people.
  * Brands is the one optional section — it renders only when the active region
- * actually carries brands for this vertical.
+ * actually carries brands for this vertical. Which brands, in which role and
+ * region, comes from constants/solutionBrands.js (the Solutions and Brands
+ * sheet).
  *
  * Layout alternates deliberately — split, grid, full-bleed, diagram, band,
  * alternating rows, grid, timeline, grid, panel, cards — so no two adjacent
@@ -71,26 +72,12 @@ const SolutionDetails = () => {
   const ctaRef = useRef(null);
   const [showBackdrop, setShowBackdrop] = useState(false);
 
-  const [regionBrands, setRegionBrands] = useState([]);
-  const { translatedData: translatedBrands } = useDynamicTranslation(
-    regionBrands,
-    ['name'],
-    `solution_brands_${regionSlug}`
+  // Core brands first, then the sheet's "also featured" ones, each A–Z, for
+  // the visitor's region (Global and Southeast Asia see them all).
+  const { core: coreBrands, featured: featuredBrands } = useMemo(
+    () => getSolutionBrands(slug, regionSlug),
+    [slug, regionSlug]
   );
-
-  useEffect(() => {
-    let cancelled = false;
-    getPublicRegionSolutionBrands(regionSlug, slug)
-      .then((res) => {
-        if (!cancelled) setRegionBrands(res.data || []);
-      })
-      .catch(() => {
-        if (!cancelled) setRegionBrands([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [regionSlug, slug]);
 
   // Resolve the static content through i18n once per slug. Asset paths and alt
   // text are passed through untouched — same file, same photograph, every
@@ -400,12 +387,12 @@ const SolutionDetails = () => {
     return () => io.disconnect();
   }, [slug]);
 
-  // The brand wall fills in after its own fetch, which changes page height and
-  // invalidates every trigger position below it. Re-measure only.
+  // Switching region changes the brand wall's height, which invalidates every
+  // trigger position below it. Re-measure only.
   useEffect(() => {
     const timer = setTimeout(() => ScrollTrigger.refresh(), 100);
     return () => clearTimeout(timer);
-  }, [translatedBrands]);
+  }, [coreBrands, featuredBrands]);
 
   // Both placed after every hook so the hook order never changes between
   // renders. An unknown slug 404s instead of quietly rendering the first
@@ -430,14 +417,7 @@ const SolutionDetails = () => {
     </svg>
   );
 
-  // Prefer the CMS/region brands; fall back to the vertical's canonical list as
-  // name tiles. The section previously rendered a bare "no brands" line when
-  // the fetch came back empty, which read as a broken page rather than a
-  // deliberate one.
-  const hasCmsBrands = translatedBrands.length > 0;
-  const sortedBrands = [...translatedBrands].sort((a, b) =>
-    (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' })
-  );
+  const hasBrands = coreBrands.length + featuredBrands.length > 0;
 
   return (
     <main id="top" ref={containerRef} className="sdetail">
@@ -680,16 +660,16 @@ const SolutionDetails = () => {
       </section>
 
       {/* ── 7 · INDUSTRIES ──────────────────────────────────────────────── */}
-      <section className="industries" aria-label={t('solutions.industries_label', 'Industries served')}>
+      <section className="industries" aria-label={t('solutions.applications_label', 'Key applications')}>
         <div className="section-head">
           <div>
-            <span className="label label--red">{t('solutions.industries', 'Industries')}</span>
+            <span className="label label--red">{t('solutions.applications', 'Key applications')}</span>
             <h2 className="display">
               {t('solutions.industries_title_main', 'Where this')} <em>{t('solutions.industries_title_em', 'goes in')}</em>
             </h2>
           </div>
           <p className="lede side">
-            {t('solutions.industries_side', 'The sectors this vertical is specified for most often across the region.')}
+            {t('solutions.applications_side', 'The spaces and applications this vertical is specified for most often.')}
           </p>
         </div>
 
@@ -739,14 +719,14 @@ const SolutionDetails = () => {
       </section>
 
       {/* ── 9 · BRANDS ──────────────────────────────────────────────────────
-          The whole section is conditional, heading included. Logos come from
-          the region rules only — getPublicRegionSolutionBrands resolves which
-          brands this region may show for this vertical — so when a region has
+          The whole section is conditional, heading included. Brands come from
+          the Solutions and Brands sheet (solutionBrands.js) via
+          getSolutionBrands, filtered to the visitor's region — so when a region has
           none, a "Brands we distribute" heading over an apology is worse than
           silence: it advertises a gap the visitor had no reason to know about.
           Two fallbacks were tried here and dropped for the same reason (static
           wordmarks, then an empty-state line). */}
-      {hasCmsBrands && (
+      {hasBrands && (
         <section className="dbrands" aria-label={t('solutions.brands_label', 'Brands for this vertical')}>
           <div className="section-head">
             <div>
@@ -757,21 +737,26 @@ const SolutionDetails = () => {
             </div>
           </div>
 
-          <div className="dbrands-row">
-            {sortedBrands.map((brand) => (
-              <a
-                key={brand.name}
-                href={brand.website_url || '/partners'}
-                target={brand.website_url ? '_blank' : '_self'}
-                rel="noopener noreferrer"
-              >
-                <span className="bl-logo">
-                  <img src={brand.logo} alt={`${brand.name} logo`} loading="lazy" />
-                </span>
-                <span className="bl-name">{brand.name}</span>
-              </a>
+          {[
+            { key: 'core', list: coreBrands, label: null },
+            { key: 'featured', list: featuredBrands, label: t('solutions.also_featured', 'Also featured') },
+          ]
+            .filter((group) => group.list.length > 0)
+            .map((group) => (
+              <div className={`dbrands-group dbrands-group--${group.key}`} key={group.key}>
+                {group.label && coreBrands.length > 0 && <h3 className="dbrands-sub">{group.label}</h3>}
+                <div className="dbrands-row">
+                  {group.list.map((brand) => (
+                    <Link key={brand.slug} to={`/products/${brand.slug}`}>
+                      <span className="bl-logo">
+                        <img src={brand.img} alt={`${brand.name} logo`} loading="lazy" />
+                      </span>
+                      <span className="bl-name">{brand.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
         </section>
       )}
 

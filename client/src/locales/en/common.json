@@ -231,14 +231,14 @@
       "scroll_cue": "Scroll to explore",
       "stats": {
         "countries": { "value": "20+", "label": "Countries", "sub": "We operate in" },
-        "brands": { "value": "25+", "label": "Brands", "sub": "We represent" },
+        "brands": { "value": "30+", "label": "Brands", "sub": "We represent" },
         "projects": { "value": "973+", "label": "Projects", "sub": "Delivered" },
         "years": { "value": "20+", "label": "Years", "sub": "Of excellence" }
       },
       "line1": "Global company.",
       "line2": "Regional presence.",
       "line3": "Technology of the future, today.",
-      "brief": "Distribution with a difference. Mindstec is not a box mover — we source, specify, stock and support professional AV technology from 25+ global manufacturers, with the people and the inventory held in your region.",
+      "brief": "Distribution with a difference. Mindstec is not a box mover — we source, specify, stock and support professional AV technology from 30+ global manufacturers, with the people and the inventory held in your region.",
       "explore_btn": "Explore solutions",
       "fact1_b": "Global company",
       "fact1_s": "Regional presence",
@@ -274,7 +274,7 @@
     "edgeItems": [
       {
         "title": "A portfolio built over fifteen years",
-        "desc": "We represent more than 25 manufacturers — Crestron to Samsung Professional — chosen so that an integrator can specify an entire project from one price list. No gaps, no grey imports.",
+        "desc": "We represent more than 30 manufacturers — Crestron to Samsung Professional — chosen so that an integrator can specify an entire project from one price list. No gaps, no grey imports.",
         "caption": "Brand network"
       },
       {
@@ -376,7 +376,7 @@
         },
         {
           "title": "Technology of the future, today.",
-          "desc": "25+ global manufacturers, curated and stocked — so the technology you specify is available now, not next quarter.",
+          "desc": "30+ global manufacturers, curated and stocked — so the technology you specify is available now, not next quarter.",
           "tag": "Portfolio"
         }
       ]
@@ -407,10 +407,10 @@
       "line1": "World-class brands.",
       "line2": "One distributor.",
       "label": "Our Partners",
-      "brief": "Twenty-five manufacturers, one price list. We represent the world's leading AV brands across displays, audio, broadcast, collaboration and connectivity — so our dealers can specify an entire project from a single partner."
+      "brief": "Thirty-four manufacturers, one price list. We represent the world's leading AV brands across displays, audio, broadcast, collaboration and connectivity — so our dealers can specify an entire project from a single partner."
     },
     "meta": {
-      "fact1_b": "25 brands",
+      "fact1_b": "34 brands",
       "fact1_s": "Represented portfolio",
       "fact2_b": "5 categories",
       "fact2_s": "Every AV vertical covered",
@@ -450,7 +450,16 @@
       "b22": "AV mounts",
       "b23": "Wireless presentation",
       "b24": "Synchronised clocks",
-      "b25": "AV accessories"
+      "b25": "AV accessories",
+      "b26": "Commercial audio & paging",
+      "b27": "AV-over-IP & control",
+      "b28": "Custom digital displays",
+      "b29": "Command & collaboration",
+      "b30": "Interactive flat panels",
+      "b31": "Workspace intelligence",
+      "b32": "PTZ cameras",
+      "b33": "Signage software",
+      "b34": "IPTV & video streaming"
     },
     "why": {
       "label": "For manufacturers & dealers",
@@ -752,8 +761,8 @@
     "for_this_vertical": "for this vertical",
     "details": {
       "information-and-communication-technology": {
-        "name": "Information & Communication Technology",
-        "title": "Information &amp; <em>Communication Technology</em>",
+        "name": "Networking & ICT",
+        "title": "Networking &amp; <em>ICT</em>",
         "intro": "Connectivity, efficiency and digital transformation for modern business environments. Networking infrastructure, secure communication systems, cloud technologies and data management platforms, integrated so operations and collaboration hold together — reliable data exchange, real-time communication and IT environments that scale across enterprises, campuses and public infrastructure. From structured cabling and unified communications to network management, every layer is specified for performance, security and flexibility.",
         "fact": "Enterprise · Campus · Public infrastructure",
         "cat": "Enterprise · Campus · Public infrastructure",
@@ -800,8 +809,8 @@
         ]
       },
       "immersive-experience": {
-        "name": "Immersive Experience",
-        "title": "Immersive <em>Experience</em>",
+        "name": "Immersive & Experiential",
+        "title": "Immersive &amp; <em>Experiential</em>",
         "intro": "Environments built to engage, inspire and hold an audience. Advanced audio-visual technologies, interactive displays and dynamic content turn ordinary spaces into highly engaging digital experiences — storytelling that runs across multiple touchpoints in museums, retail, corporate environments and public venues. Synchronised visuals, sound and real-time interactivity make the content land, and every element is specified to work together from concept to execution.",
         "fact": "Concerts · Exhibitions · XR",
         "capsSide": "Rigged, run and struck in hours — event technology has no second chances, so we spec accordingly.",
@@ -972,9 +981,9 @@
       "desc": "From a single meeting room to a national command centre — seven AV verticals, one price list, and product specialists behind every category we distribute."
     },
     "meta": {
-      "vert_b": "7 verticals",
+      "vert_b": "9 verticals",
       "vert_s": "Complete AV coverage",
-      "brands_b": "25 brands",
+      "brands_b": "34 brands",
       "brands_s": "Curated portfolio",
       "installs_b": "973+ installs",
       "installs_s": "Supplied & supported"
@@ -1174,7 +1183,7 @@
     "hero": {
       "aria": "Our product catalogue",
       "label": "Products",
-      "line1": "25+ brands.",
+      "line1": "30+ brands.",
       "line2": "One price list.",
       "desc": "Start with the space you have to fill. Every application below lists the manufacturers we stock and support for it — and every brand page sets out the product families behind the logo."
     },
@@ -1188,7 +1197,7 @@
     "choose": "Choose a category",
     "all_title_main": "Every brand we",
     "all_title_em": "distribute",
-    "all_desc": "Twenty-five manufacturers held under formal regional agreements, with the stock, spares and engineering support behind each one.",
+    "all_desc": "Thirty-four manufacturers held under formal regional agreements, with the stock, spares and engineering support behind each one.",
     "cats_kicker": "By application",
     "cats_title_main": "Ten places this",
     "cats_title_em": "gets used",

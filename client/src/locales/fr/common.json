@@ -231,7 +231,7 @@
           "sub": "Où nous opérons"
         },
         "brands": {
-          "value": "25+",
+          "value": "30+",
           "label": "Marques",
           "sub": "Que nous représentons"
         },
@@ -249,7 +249,7 @@
       "line1": "Entreprise mondiale.",
       "line2": "Présence régionale.",
       "line3": "La technologie de demain, aujourd'hui.",
-      "brief": "Une distribution qui fait la différence. Mindstec ne déplace pas des cartons : nous sourçons, spécifions, stockons et accompagnons les technologies audiovisuelles professionnelles de plus de 25 fabricants mondiaux, avec les équipes et les stocks présents dans votre région.",
+      "brief": "Une distribution qui fait la différence. Mindstec ne déplace pas des cartons : nous sourçons, spécifions, stockons et accompagnons les technologies audiovisuelles professionnelles de plus de 30 fabricants mondiaux, avec les équipes et les stocks présents dans votre région.",
       "explore_btn": "Découvrir nos solutions",
       "fact1_b": "Entreprise mondiale",
       "fact1_s": "Présence régionale",
@@ -361,7 +361,7 @@
     "edgeItems": [
       {
         "title": "Un portefeuille bâti sur quinze ans",
-        "desc": "Nous représentons plus de 25 fabricants — de Crestron à Samsung Professional — choisis pour qu'un intégrateur puisse spécifier un projet entier à partir d'une seule liste de prix. Aucun manque, aucune importation parallèle.",
+        "desc": "Nous représentons plus de 30 fabricants — de Crestron à Samsung Professional — choisis pour qu'un intégrateur puisse spécifier un projet entier à partir d'une seule liste de prix. Aucun manque, aucune importation parallèle.",
         "caption": "Réseau de marques"
       },
       {
@@ -397,7 +397,7 @@
         },
         {
           "title": "La technologie de demain, aujourd'hui.",
-          "desc": "Plus de 25 fabricants mondiaux, sélectionnés et stockés — la technologie que vous spécifiez est disponible maintenant, pas au trimestre prochain.",
+          "desc": "Plus de 30 fabricants mondiaux, sélectionnés et stockés — la technologie que vous spécifiez est disponible maintenant, pas au trimestre prochain.",
           "tag": "Portefeuille"
         }
       ]
@@ -428,10 +428,10 @@
       "line1": "Des marques de classe mondiale.",
       "line2": "Un distributeur.",
       "label": "Nos partenaires",
-      "brief": "Vingt-cinq fabricants, une seule grille tarifaire. Nous représentons les plus grandes marques audiovisuelles mondiales en matière d'affichage, d'audio, de diffusion, de collaboration et de connectivité - afin que nos revendeurs puissent spécifier un projet complet auprès d'un seul partenaire."
+      "brief": "Trente-quatre fabricants, une seule grille tarifaire. Nous représentons les plus grandes marques audiovisuelles mondiales en matière d'affichage, d'audio, de diffusion, de collaboration et de connectivité - afin que nos revendeurs puissent spécifier un projet complet auprès d'un seul partenaire."
     },
     "meta": {
-      "fact1_b": "25 marques",
+      "fact1_b": "34 marques",
       "fact1_s": "Portefeuille représenté",
       "fact2_b": "5 catégories",
       "fact2_s": "Tous les secteurs AV couverts",
@@ -493,7 +493,16 @@
       "b22": "Supports audiovisuels",
       "b23": "Présentation sans fil",
       "b24": "Horloges synchronisées",
-      "b25": "Accessoires audiovisuels"
+      "b25": "Accessoires audiovisuels",
+      "b26": "Audio commercial et sonorisation",
+      "b27": "AV sur IP et contrôle",
+      "b28": "Écrans numériques sur mesure",
+      "b29": "Commandement et collaboration",
+      "b30": "Écrans plats interactifs",
+      "b31": "Intelligence des espaces de travail",
+      "b32": "Caméras PTZ",
+      "b33": "Logiciel d'affichage dynamique",
+      "b34": "IPTV et streaming vidéo"
     }
   },
   "ewaste": {
@@ -779,9 +788,9 @@
       "desc": "D'une salle de réunion unique à un centre de commande national : six secteurs audiovisuels verticaux, une liste de prix et des spécialistes produits derrière chaque catégorie que nous distribuons."
     },
     "meta": {
-      "vert_b": "7 verticales",
+      "vert_b": "9 verticales",
       "vert_s": "Couverture audiovisuelle complète",
-      "brands_b": "25 marques",
+      "brands_b": "34 marques",
       "brands_s": "Portefeuille organisé",
       "installs_b": "Plus de 973 installations",
       "installs_s": "Fourni et pris en charge"
@@ -797,9 +806,21 @@
     "brands_we_distribute": "Marques que nous distribuons",
     "for_this_vertical": "pour ce secteur",
     "details": {
+      "professional-commercial-audio": {
+        "name": "Audio professionnel et commercial",
+        "title": "Audio professionnel <em>et commercial</em>",
+        "cat": "Transport · Commerce · Bureaux",
+        "desc": "Musique d'ambiance, sonorisation et évacuation vocale, avec les haut-parleurs, l'amplification et le traitement qui rendent chaque zone intelligible."
+      },
+      "av-infrastructure": {
+        "name": "Infrastructure AV",
+        "title": "Infrastructure <em>AV</em>",
+        "cat": "Chaque salle · Chaque secteur",
+        "desc": "Extension de signal, commutation, câblage, fixation et contrôle : l'infrastructure qui relie chaque source à chaque écran."
+      },
       "information-and-communication-technology": {
-        "name": "Technologies de l'information et de la communication",
-        "title": "Technologies de l'information<br>et de la <em>communication</em>"
+        "name": "Réseaux et TIC",
+        "title": "Réseaux et <em>TIC</em>"
       },
       "hospitality-guest-experience": {
         "name": "Hôtellerie et expérience client",
@@ -834,8 +855,8 @@
         ]
       },
       "immersive-experience": {
-        "name": "Expérience immersive",
-        "title": "Expérience <em>immersive</em>",
+        "name": "Immersif et expérientiel",
+        "title": "Immersif et <em>expérientiel</em>",
         "fact": "Concerts · Salons · Espaces XR",
         "capsSide": "Monté, opéré et démonté en quelques heures — l'événementiel n'a pas droit à l'erreur, nous spécifions le matériel en conséquence.",
         "caps": [
@@ -1188,7 +1209,7 @@
     "hero": {
       "aria": "Our product catalogue",
       "label": "Produits",
-      "line1": "Plus de 25 marques.",
+      "line1": "Plus de 30 marques.",
       "line2": "Une seule liste de prix.",
       "desc": "Partez de l’espace à équiper. Chaque application ci-dessous liste les fabricants que nous stockons et supportons — et chaque page de marque détaille les gammes derrière le logo."
     },
@@ -1202,7 +1223,7 @@
     "choose": "Choisir une catégorie",
     "all_title_main": "Toutes les marques que nous",
     "all_title_em": "distribuons",
-    "all_desc": "Vingt-cinq fabricants sous accords régionaux formels, avec le stock, les pièces et le support technique derrière chacun.",
+    "all_desc": "Trente-quatre fabricants sous accords régionaux formels, avec le stock, les pièces et le support technique derrière chacun.",
     "cats_kicker": "Par application",
     "cats_title_main": "Dix endroits où",
     "cats_title_em": "cela sert",

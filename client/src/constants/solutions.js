@@ -1,7 +1,7 @@
 import { SOLUTION_ORDER, LEGACY_SOLUTION_SLUGS } from './solutionDetails.js';
 
 /**
- * Card-level data for the seven verticals — the listing on `/solutions`, the
+ * Card-level data for the nine verticals — the listing on `/solutions`, the
  * section on the homepage, and the Navbar/Footer menus.
  *
  * `SOLUTION_ORDER` in solutionDetails.js is the single source of truth for
@@ -31,7 +31,7 @@ export { LEGACY_SOLUTION_SLUGS };
 /** @type {Record<string, SolutionCard>} */
 const CARDS = {
   'information-and-communication-technology': {
-    name: 'Information & Communication Technology',
+    name: 'Networking & ICT',
     cat: 'Enterprise · Campus · Public infrastructure',
     desc: 'Networking, structured cabling, unified communications and data management — the transport layer every other vertical on this page runs over.',
     tags: ['Structured cabling', 'AV-over-IP', 'Unified comms', 'Network management'],
@@ -45,7 +45,7 @@ const CARDS = {
     image: '/assets/img/pexels-29870245-w1400.jpg',
   },
   'immersive-experience': {
-    name: 'Immersive Experience',
+    name: 'Immersive & Experiential',
     cat: 'Museums · Retail · Public venues',
     desc: 'Interactive displays, projection and synchronised sound that turn ordinary spaces into immersive environments that engage audiences.',
     tags: ['Interactive walls', 'Projection mapping', 'Spatial audio', 'Show control'],
@@ -79,6 +79,20 @@ const CARDS = {
     tags: ['Interactive displays', 'PTZ cameras', 'Ceiling audio', 'Room booking'],
     image: '/assets/img/pexels-13323673-w1400.jpg',
   },
+  'professional-commercial-audio': {
+    name: 'Professional & Commercial Audio',
+    cat: 'Transport · Retail · Workplace',
+    desc: 'Background music, paging and voice evacuation, with the loudspeakers, amplification and processing to make every zone clear.',
+    tags: ['Background music', 'Paging', 'Voice evacuation', 'Amplification & DSP'],
+    image: '/assets/img/pexels-13141583-w1400.jpg',
+  },
+  'av-infrastructure': {
+    name: 'AV Infrastructure',
+    cat: 'Every room · Every vertical',
+    desc: 'Signal extension, switching, cabling, mounting and control: the infrastructure that connects every source to every display.',
+    tags: ['Signal extension', 'AV-over-IP', 'Mounting', 'Control'],
+    image: '/assets/img/pexels-17323801-w1400.jpg',
+  },
 };
 
 /** Resolves the CMS's or a bookmark's older slug to the current one. */
@@ -95,7 +109,7 @@ export function getSolutionName(t, slug) {
   return t(`solutions.details.${key}.name`, CARDS[key] ? CARDS[key].name : key);
 }
 
-/** The seven verticals as `{ slug, name }`, for menus. */
+/** The verticals as `{ slug, name }`, in site order, for menus. */
 export function getSolutionLinks(t) {
   return SOLUTION_SLUGS.map((slug) => ({ slug, name: getSolutionName(t, slug) }));
 }
@@ -119,13 +133,13 @@ export function getSolutionMeta(t, slug) {
 }
 
 /**
- * The seven verticals as static content, for when `/admin/solutions/` returns
+ * The verticals as static content, for when `/admin/solutions/` returns
  * nothing — the API is down, the CMS is empty, or a fresh deployment hasn't
  * been seeded yet.
  *
  * Without this the solutions grid renders zero cards on both the homepage and
  * /solutions, so the section headings ("What we distribute") sit above empty
- * space. These seven are not really CMS data: they are fixed routes with fixed
+ * space. These are not really CMS data: they are fixed routes with fixed
  * copy already in the repo, and the CMS only ever restates them.
  */
 export function getFallbackSolutions(t) {

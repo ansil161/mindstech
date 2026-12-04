@@ -231,7 +231,7 @@
           "sub": "In denen wir tätig sind"
         },
         "brands": {
-          "value": "25+",
+          "value": "30+",
           "label": "Marken",
           "sub": "Die wir vertreten"
         },
@@ -249,7 +249,7 @@
       "line1": "Globales Unternehmen.",
       "line2": "Regionale Präsenz.",
       "line3": "Die Technologie von morgen, heute.",
-      "brief": "Distribution mit Unterschied. Mindstec bewegt nicht einfach Kartons — wir beschaffen, spezifizieren, bevorraten und betreuen professionelle AV-Technik von über 25 globalen Herstellern, mit Team und Lager in Ihrer Region.",
+      "brief": "Distribution mit Unterschied. Mindstec bewegt nicht einfach Kartons — wir beschaffen, spezifizieren, bevorraten und betreuen professionelle AV-Technik von über 30 globalen Herstellern, mit Team und Lager in Ihrer Region.",
       "explore_btn": "Lösungen entdecken",
       "fact1_b": "Globales Unternehmen",
       "fact1_s": "Regionale Präsenz",
@@ -361,7 +361,7 @@
     "edgeItems": [
       {
         "title": "Ein über fünfzehn Jahre aufgebautes Portfolio",
-        "desc": "Wir vertreten mehr als 25 Hersteller – von Crestron bis Samsung Professional – so ausgewählt, dass ein Integrator ein gesamtes Projekt aus einer einzigen Preisliste spezifizieren kann. Keine Lücken, keine Grauimporte.",
+        "desc": "Wir vertreten mehr als 30 Hersteller – von Crestron bis Samsung Professional – so ausgewählt, dass ein Integrator ein gesamtes Projekt aus einer einzigen Preisliste spezifizieren kann. Keine Lücken, keine Grauimporte.",
         "caption": "Markennetzwerk"
       },
       {
@@ -397,7 +397,7 @@
         },
         {
           "title": "Die Technologie von morgen, heute.",
-          "desc": "Über 25 globale Hersteller, kuratiert und bevorratet — damit die Technik, die Sie spezifizieren, jetzt verfügbar ist und nicht nächstes Quartal.",
+          "desc": "Über 30 globale Hersteller, kuratiert und bevorratet — damit die Technik, die Sie spezifizieren, jetzt verfügbar ist und nicht nächstes Quartal.",
           "tag": "Portfolio"
         }
       ]
@@ -428,10 +428,10 @@
       "line1": "Weltklasse-Marken.",
       "line2": "Ein Händler.",
       "label": "Unsere Partner",
-      "brief": "25 Hersteller, eine Preisliste. Wir vertreten die weltweit führenden AV-Marken in den Bereichen Displays, Audio, Übertragung, Zusammenarbeit und Konnektivität – sodass unsere Händler ein komplettes Projekt von einem einzigen Partner spezifizieren können."
+      "brief": "Über 30 Hersteller, eine Preisliste. Wir vertreten die weltweit führenden AV-Marken in den Bereichen Displays, Audio, Übertragung, Zusammenarbeit und Konnektivität – sodass unsere Händler ein komplettes Projekt von einem einzigen Partner spezifizieren können."
     },
     "meta": {
-      "fact1_b": "25 Marken",
+      "fact1_b": "34 Marken",
       "fact1_s": "Dargestelltes Portfolio",
       "fact2_b": "5 Kategorien",
       "fact2_s": "Jede AV-Branche abgedeckt",
@@ -493,7 +493,16 @@
       "b22": "AV-Halterungen",
       "b23": "Drahtlose Präsentation",
       "b24": "Synchronisierte Uhren",
-      "b25": "AV-Zubehör"
+      "b25": "AV-Zubehör",
+      "b26": "Kommerzielles Audio & Durchsagen",
+      "b27": "AV-over-IP & Steuerung",
+      "b28": "Individuelle digitale Displays",
+      "b29": "Leitstellen & Zusammenarbeit",
+      "b30": "Interaktive Flachbildschirme",
+      "b31": "Arbeitsplatz-Intelligenz",
+      "b32": "PTZ-Kameras",
+      "b33": "Digital-Signage-Software",
+      "b34": "IPTV & Video-Streaming"
     }
   },
   "ewaste": {
@@ -779,9 +788,9 @@
       "desc": "Von einem einzelnen Besprechungsraum bis hin zu einer nationalen Kommandozentrale – sechs AV-Branchen, eine Preisliste und Produktspezialisten hinter jeder Kategorie, die wir vertreiben."
     },
     "meta": {
-      "vert_b": "7 Vertikalen",
+      "vert_b": "9 Vertikalen",
       "vert_s": "Vollständige AV-Abdeckung",
-      "brands_b": "25 Marken",
+      "brands_b": "34 Marken",
       "brands_s": "Kuratiertes Portfolio",
       "installs_b": "Über 973 Installationen",
       "installs_s": "Geliefert und unterstützt"
@@ -797,9 +806,21 @@
     "brands_we_distribute": "Marken, die wir vertreiben",
     "for_this_vertical": "für diese Branche",
     "details": {
+      "professional-commercial-audio": {
+        "name": "Professionelles & kommerzielles Audio",
+        "title": "Professionelles &amp; <em>kommerzielles Audio</em>",
+        "cat": "Verkehr · Handel · Arbeitswelt",
+        "desc": "Hintergrundmusik, Durchsagen und Sprachalarmierung, mit den Lautsprechern, Verstärkern und der Signalverarbeitung für klare Verständlichkeit in jeder Zone."
+      },
+      "av-infrastructure": {
+        "name": "AV-Infrastruktur",
+        "title": "AV-<em>Infrastruktur</em>",
+        "cat": "Jeder Raum · Jede Branche",
+        "desc": "Signalverlängerung, Umschaltung, Verkabelung, Montage und Steuerung: die Infrastruktur, die jede Quelle mit jedem Display verbindet."
+      },
       "information-and-communication-technology": {
-        "name": "Informations- und Kommunikationstechnik",
-        "title": "Informations- und <em>Kommunikationstechnik</em>"
+        "name": "Netzwerke & IKT",
+        "title": "Netzwerke &amp; <em>IKT</em>"
       },
       "hospitality-guest-experience": {
         "name": "Hotellerie & Gästeerlebnis",
@@ -834,8 +855,8 @@
         ]
       },
       "immersive-experience": {
-        "name": "Immersive Erlebnisse",
-        "title": "Immersive <em>Erlebnisse</em>",
+        "name": "Immersiv & erlebnisorientiert",
+        "title": "Immersiv &amp; <em>erlebnisorientiert</em>",
         "fact": "Konzerte · Messen · XR",
         "capsSide": "Aufbau, Show und Abbau innerhalb weniger Stunden – im Event-Bereich gibt es keine zweite Chance, daher planen wir entsprechend sicher.",
         "caps": [
@@ -1188,7 +1209,7 @@
     "hero": {
       "aria": "Our product catalogue",
       "label": "Produkte",
-      "line1": "Über 25 Marken.",
+      "line1": "Über 30 Marken.",
       "line2": "Eine Preisliste.",
       "desc": "Beginnen Sie mit dem Raum, den Sie ausstatten müssen. Jede Anwendung listet die Hersteller, die wir dafür bevorraten und unterstützen — und jede Markenseite zeigt die Produktfamilien hinter dem Logo."
     },
@@ -1202,7 +1223,7 @@
     "choose": "Kategorie wählen",
     "all_title_main": "Jede Marke, die wir",
     "all_title_em": "vertreiben",
-    "all_desc": "Fünfundzwanzig Hersteller unter festen regionalen Vereinbarungen — mit Lagerbestand, Ersatzteilen und technischem Support hinter jeder einzelnen.",
+    "all_desc": "Vierunddreißig Hersteller unter festen regionalen Vereinbarungen — mit Lagerbestand, Ersatzteilen und technischem Support hinter jeder einzelnen.",
     "cats_kicker": "Nach Anwendung",
     "cats_title_main": "Zehn Orte, an denen",
     "cats_title_em": "das zum Einsatz kommt",
