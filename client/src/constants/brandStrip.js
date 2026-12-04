@@ -30,7 +30,7 @@ export const BRAND_STRIP = [
   { name: 'SCT', slug: 'sct', ratio: 4.417 },
   { name: 'Sonance', slug: 'sonance', ratio: 8.104 },
   { name: 'T1V', slug: 't1v', ratio: 1.938 },
-  { name: 'Telycam', slug: 'telycam', ratio: 1.625 },
+  { name: 'Telycam', slug: 'telycam', ratio: 6.531 },
   { name: 'Vizrt', slug: 'vizrt', ratio: 1.635 },
   { name: 'Wavex', slug: 'wavex', ratio: 4.031 },
 ];

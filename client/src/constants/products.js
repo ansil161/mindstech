@@ -291,7 +291,7 @@ export const BRANDS = [
     name: 'Telycam',
     cat: 'broadcast',
     descKey: 'partners.brands.b10',
-    img: '/assets/uploads/2025/04/telycam_250x250.png',
+    img: '/assets/img/brands/telycam-logo.png',
     blurb: 'PTZ and conferencing cameras for rooms of every size.',
     about:
       'Telycam makes PTZ and fixed conferencing cameras across the range of room sizes, with NDI, SDI, HDMI and USB output and auto-framing that keeps participants in shot without an operator.',
