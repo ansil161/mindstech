@@ -127,7 +127,7 @@ export const BRANDS = [
     name: 'Avocor',
     cat: 'displays',
     descKey: 'partners.brands.b1',
-    img: '/assets/uploads/2019/03/1.png',
+    img: '/assets/img/brands/avocor-logo.png',
     blurb: 'Interactive collaboration displays for meeting rooms and classrooms.',
     about:
       'Avocor builds interactive flat panels designed around the platforms people already meet on, rather than around a proprietary whiteboard. The range spans huddle-room sizes up to large-format teaching surfaces, with native Teams and Zoom room variants and the accessories to hang, connect and manage them.',
@@ -571,9 +571,7 @@ export const BRANDS = [
     name: 'AtlasIED',
     cat: 'audio',
     descKey: 'partners.brands.b26',
-    // Placeholder wordmark until the official logo is supplied: atlasied.com
-    // blocks automated downloads, so it could not be fetched.
-    img: '/assets/img/brands/atlasied-logo.svg',
+    img: '/assets/img/brands/atlasied-logo.png',
     blurb: 'Commercial audio, paging and mass notification.',
     about:
       'AtlasIED designs commercial audio and communication systems: loudspeakers, amplifiers and signal processing, IP-based paging and intercom, and emergency mass-notification platforms for airports, campuses, retail and offices.',

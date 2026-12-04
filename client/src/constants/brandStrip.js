@@ -10,7 +10,9 @@
  */
 export const BRAND_STRIP = [
   { name: 'Amino', slug: 'amino', ratio: 3.562 },
+  { name: 'AtlasIED', slug: 'atlasied', ratio: 6.25 },
   { name: 'Aurora Multimedia', slug: 'aurora', ratio: 4.229 },
+  { name: 'Avocor', slug: 'avocor', ratio: 5.177 },
   { name: 'B-Tech', slug: 'b-tech', ratio: 2.417 },
   { name: 'Bluefin', slug: 'bluefin', ratio: 2.562 },
   { name: 'Blustream', slug: 'blustream', ratio: 9.26 },
