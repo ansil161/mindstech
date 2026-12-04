@@ -71,7 +71,7 @@ export const REGIONAL_TEAMS = {
       'Aftab Ali is the Country Manager – UAE, Oman & Bahrain at Mindstec, responsible for regional sales, business development, and strategic relationships with manufacturers, system integrators, consultants, and end users.',
       'With over 10 years of experience in the AV industry across integration and distribution, he specializes in control room solutions, video walls, room booking systems, AV integration, and solution design, with a strong focus on responsive support, practical problem-solving, and delivering customer-driven technology solutions.',
     ]),
-    member('middle-east', 'UAE', 'vikram-karamveer', 'Vikram Karamveer', 'Technical Manager – UAE', [
+    member('middle-east', 'UAE', 'vikram-karamveer', 'Vikram Karamveer, CTS-I, CTS-D, CTS', 'Head of Design and Services', [
       'I have spent more than nineteen years working in the UAE, India, and Qatar, building a strong career in AV system design, project delivery, and technology integration for environments where reliability and precision truly matter. Over the years, I’ve designed and delivered solutions involving audiovisual systems, PA/VA systems, IPTV platforms, control rooms, and complex multi-vendor setups. These projects have taught me the importance of accuracy, coordination, and smooth execution.',
       'My professional approach is shaped by globally recognized certifications—PMP, CTS-D, and CTS-I—which reflect both my technical expertise and my commitment to structured, high-quality project management. I take pride in ensuring that every project I handle is completed with clarity, discipline, and a strong focus on quality.',
       'I’ve worked closely with consultants, end-users, and contractors, often stepping into the role of a strategist and advisor. I help clients understand how to turn design concepts into practical, operational solutions that work reliably in real-world conditions. By applying knowledge from different engineering disciplines, I make sure the systems I design are sustainable, easy to operate, and built for long-term performance.',
@@ -102,7 +102,7 @@ export const REGIONAL_TEAMS = {
   ],
 
   africa: [
-    member('africa', 'South Africa', 'kivesh-naidoo', 'Kivesh Naidoo', 'Country Manager', [
+    member('africa', 'South Africa', 'kivesh-naidoo', 'Kivesh Naidoo', 'Regional Director - Sub Saharan Africa', [
       'With over 15 years of experience in the audio-visual industry, Kivesh Naidoo has built his career from the ground up, beginning in hands-on installation and cable-pulling, and progressing through technical implementation to system design, presales, and strategic sales. His exposure across residential, corporate, and live staging environments provides him with a comprehensive, end-to-end understanding of AV technologies and client requirements.',
       'Joining Mindstec in 2023 as a technical resource, Kivesh has grown into a leadership role through his expertise in presales and solution development. He now leads a dynamic team focused on delivering innovative, value-driven solutions while strengthening long-term partner and customer relationships through technical excellence and strategic insight.',
     ]),
