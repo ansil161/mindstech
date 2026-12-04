@@ -84,6 +84,10 @@
       "mission_desc": "Être un leader régional dans la distribution de solutions de systèmes audiovisuels de pointe – créant une immense valeur pour nos réseaux de fournisseurs-revendeurs tout en étant le premier et le plus rapide à apporter les dernières technologies dans la région."
     },
     "team": {
+      "view_profile": "Voir le profil",
+      "profile_label": "Profil",
+      "more_label": "Plus de l’équipe",
+      "more_title": "L’équipe {{region}}",
       "label": "Notre équipe",
       "title_main": "Avoir un impact,",
       "title_em": "un pas à la fois",

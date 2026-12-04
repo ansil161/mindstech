@@ -7,7 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { useRegion } from '../../context/RegionContext.jsx';
 import { getPublicRegionData } from '../../api/regionApi.js';
 import { getPublicTeamMembers } from '../../api/teamApi.js';
-import { STATIC_TEAM, mergeTeam, teamForRegion } from '../../constants/team.js';
+import { teamForRegion } from '../../constants/team.js';
+import { Link } from 'react-router-dom';
 import { useDynamicTranslation } from '../../hooks/useDynamicTranslation';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -36,10 +37,7 @@ const About = () => {
   const [team, setTeam] = useState([]);
   const [contactInfo, setContactInfo] = useState(null);
 
-  const mergedTeam = useMemo(
-    () => teamForRegion(regionSlug, mergeTeam(STATIC_TEAM, team)),
-    [regionSlug, team]
-  );
+  const mergedTeam = useMemo(() => teamForRegion(regionSlug, team), [regionSlug, team]);
 
   // The cache key has to follow the roster: the static-only list and the
   // merged list are different datasets and must not share a cached translation.
@@ -451,17 +449,32 @@ const About = () => {
           <p className="lede side">{t('about.team.lede')}</p>
         </div>
         <div className="team-grid" id="teamGrid">
-          {translatedTeam.map((member, i) => (
-            <div className="member" key={member.id || i}>
-              <div className="photo">
-                <span className="m-index">{String(i + 1).padStart(2, '0')}</span>
-                <img src={member.photo} alt={`Portrait of ${member.name}`} loading="lazy" />
-              </div>
-              <div className="m-line"></div>
-              <h3>{member.name}</h3>
-              <div className="m-role">{member.role}</div>
-            </div>
-          ))}
+          {translatedTeam.map((member, i) => {
+            const card = (
+              <>
+                <div className="photo">
+                  <span className="m-index">{String(i + 1).padStart(2, '0')}</span>
+                  <img src={member.photo} alt={`Portrait of ${member.name}`} loading="lazy" />
+                </div>
+                <div className="m-line"></div>
+                <h3>{member.name}</h3>
+                <div className="m-role">{member.role}</div>
+                {member.slug && (
+                  <span className="m-more">
+                    {t('about.team.view_profile', 'View profile')} <span aria-hidden="true">→</span>
+                  </span>
+                )}
+              </>
+            );
+            // Members with a written bio get a profile page (/team/:slug).
+            return member.slug ? (
+              <Link className="member member--link" key={member.id || i} to={`/team/${member.slug}`}>
+                {card}
+              </Link>
+            ) : (
+              <div className="member" key={member.id || i}>{card}</div>
+            );
+          })}
         </div>
       </section>
 

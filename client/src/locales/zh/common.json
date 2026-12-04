@@ -91,6 +91,10 @@
       "mission_desc": "成为尖端视听系统解决方案分销的区域领导者——为我们的供应商-经销商网络创造巨大价值，同时率先且最快地将最新技术引入该地区。"
     },
     "team": {
+      "view_profile": "查看简介",
+      "profile_label": "简介",
+      "more_label": "更多团队成员",
+      "more_title": "{{region}}团队",
       "label": "我们的团队",
       "title_main": "产生影响，",
       "title_em": "一步一步",

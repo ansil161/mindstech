@@ -84,6 +84,10 @@
       "mission_desc": "Wir wollen ein regionaler Marktführer im Vertrieb hochmoderner audiovisueller Systemlösungen sein und so einen immensen Mehrwert für unsere Lieferanten-Händler-Netzwerke schaffen und gleichzeitig als Erster und Schnellster die neueste Technologie in die Region bringen."
     },
     "team": {
+      "view_profile": "Profil ansehen",
+      "profile_label": "Profil",
+      "more_label": "Mehr aus dem Team",
+      "more_title": "Das Team {{region}}",
       "label": "Unser Team",
       "title_main": "Einen Eindruck hinterlassen,",
       "title_em": "einen Schritt nach dem anderen",

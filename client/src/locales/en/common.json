@@ -78,6 +78,10 @@
       "mission_desc": "To be a regional leader in the distribution of advanced audio-visual systems and solutions — creating immense value for our supplier-dealer networks while being first and fastest in bringing the latest technology to the region."
     },
     "team": {
+      "view_profile": "View profile",
+      "profile_label": "Profile",
+      "more_label": "More from the team",
+      "more_title": "The {{region}} team",
       "label": "Our team",
       "title_main": "Making an impact,",
       "title_em": "one step at a time",
