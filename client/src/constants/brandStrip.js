@@ -23,7 +23,7 @@ export const BRAND_STRIP = [
   { name: 'MTC', slug: 'mtc', ratio: 6.76 },
   { name: 'NETGEAR AV', slug: 'netgear', ratio: 7.24 },
   { name: 'Polywall', slug: 'polywall', ratio: 5.51 },
-  { name: 'RDL', slug: 'rdl', ratio: 3.167 },
+  { name: 'RDL', slug: 'rdl', ratio: 3.177 },
   { name: 'RTI', slug: 'rti', ratio: 3.167 },
   { name: 'SalrayWorks', slug: 'salrayworks', ratio: 1.469 },
   { name: 'Sapling', slug: 'sapling', ratio: 3.333 },
