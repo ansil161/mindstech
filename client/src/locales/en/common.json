@@ -230,10 +230,26 @@
       "cta_secondary": "Our global presence",
       "scroll_cue": "Scroll to explore",
       "stats": {
-        "countries": { "value": "20+", "label": "Countries", "sub": "We operate in" },
-        "brands": { "value": "30+", "label": "Brands", "sub": "We represent" },
-        "projects": { "value": "973+", "label": "Projects", "sub": "Delivered" },
-        "years": { "value": "20+", "label": "Years", "sub": "Of excellence" }
+        "countries": {
+          "value": "20+",
+          "label": "Countries",
+          "sub": "We operate in"
+        },
+        "brands": {
+          "value": "30+",
+          "label": "Brands",
+          "sub": "We represent"
+        },
+        "projects": {
+          "value": "973+",
+          "label": "Projects",
+          "sub": "Delivered"
+        },
+        "years": {
+          "value": "20+",
+          "label": "Years",
+          "sub": "Of excellence"
+        }
       },
       "line1": "Global company.",
       "line2": "Regional presence.",
@@ -1193,7 +1209,8 @@
       "brands": "Brands distributed",
       "categories": "Application categories",
       "support_b": "In-region",
-      "support_s": "Stock & support"
+      "support_s": "Stock & support",
+      "solutions": "Solutions"
     },
     "all": "All brands",
     "choose": "Choose a category",
@@ -1269,6 +1286,14 @@
     },
     "brands_word": "brands",
     "brand_word": "brand",
-    "families_word": "product families"
+    "families_word": "product families",
+    "choose_region": "Region",
+    "choose_solution": "Solution",
+    "sols_label": "All solutions",
+    "sols_kicker": "By solution",
+    "sols_title_main": "Nine solutions,",
+    "sols_title_em": "one distributor",
+    "empty_region": "No brands are listed for this solution in the selected region yet.",
+    "empty_cta": "Contact us for more information."
   }
 }

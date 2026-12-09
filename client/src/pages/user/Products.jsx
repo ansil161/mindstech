@@ -7,13 +7,15 @@ import { useTranslation } from 'react-i18next';
 import Button from '../../components/common/Button/Button.jsx';
 import SolutionIcon from '../../components/common/SolutionIcons/SolutionIcons.jsx';
 import {
-  PRODUCT_CATEGORIES,
-  getBrandsByCategory,
-  getCategory,
-  getCategoryCounts,
+  SOLUTION_ICONS,
+  getBrandsBySolution,
+  getSolutionCounts,
   getRegionBrands,
 } from '../../constants/products.js';
+import { SOLUTION_SLUGS, getFallbackSolutions, resolveSolutionSlug } from '../../constants/solutions.js';
 import { useRegion } from '../../context/RegionContext.jsx';
+
+const FALLBACK_REGIONS = ['Global', 'India', 'Middle East', 'Africa', 'Southeast Asia', 'Europe'];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,19 +39,24 @@ const Products = () => {
   const { category } = useParams();
   const containerRef = useRef(null);
 
-  const active = getCategory(category) || null;
-  // An unknown category in the URL falls back to the full list rather than
-  // rendering an empty grid under a heading for a category that doesn't exist.
-  const activeCode = active ? active.code : 'all';
-  // Brands, totals and category counts all follow the selected region.
-  const { regionSlug } = useRegion();
-  const brands = useMemo(() => getBrandsByCategory(activeCode, regionSlug), [activeCode, regionSlug]);
+  // Categories are the solution verticals. An unknown slug in the URL (such
+  // as an old product-category link) falls back to the full list.
+  const solutions = getFallbackSolutions(t).map((s) => ({ ...s, icon: SOLUTION_ICONS[s.slug] }));
+  const solSlug = category ? resolveSolutionSlug(category) : null;
+  const active = solutions.find((s) => s.slug === solSlug) || null;
+  const activeCode = active ? active.slug : 'all';
+  // Brands, totals and counts all follow the selected region.
+  const { region, regionSlug, setRegion, allRegions } = useRegion();
+  const brands = useMemo(() => getBrandsBySolution(activeCode, regionSlug), [activeCode, regionSlug]);
   const regionTotal = useMemo(() => getRegionBrands(regionSlug).length, [regionSlug]);
-  const CATEGORY_COUNTS = useMemo(() => getCategoryCounts(regionSlug), [regionSlug]);
+  const COUNTS = useMemo(() => getSolutionCounts(regionSlug), [regionSlug]);
+  const regionNames = allRegions && allRegions.length ? allRegions.map((r) => r.name) : FALLBACK_REGIONS;
+  const regionLabel = (name) =>
+    t(`navbar.regions.${name.toLowerCase().replace(/ \/ /g, '_').replace(/ /g, '_')}`, name);
 
   useEffect(() => {
     document.title = active
-      ? `${active.name} — Products — Mindstec Distribution`
+      ? `${active.title} — Products — Mindstec Distribution`
       : 'Products — Mindstec Distribution';
   }, [active]);
 
@@ -105,7 +112,7 @@ const Products = () => {
       );
     }, containerRef);
     return () => ctx.revert();
-  }, [activeCode]);
+  }, [activeCode, regionSlug]);
 
   const goToCategory = (code) => {
     navigate(code === 'all' ? '/products' : `/products/category/${code}`);
@@ -138,8 +145,8 @@ const Products = () => {
           <span>{t('products.meta.brands', 'Brands distributed')}</span>
         </div>
         <div className="fact">
-          <b>{PRODUCT_CATEGORIES.length}</b>
-          <span>{t('products.meta.categories', 'Application categories')}</span>
+          <b>{SOLUTION_SLUGS.length}</b>
+          <span>{t('products.meta.solutions', 'Solutions')}</span>
         </div>
         <div className="fact">
           <b>{t('products.meta.support_b', 'In-region')}</b>
@@ -149,10 +156,28 @@ const Products = () => {
 
       {/* CATEGORY RAIL — sticky, so the filter is reachable from anywhere in
           the grid without scrolling back to the top. */}
-      <div className="pr-rail" id="catalogue">
+      <div className="pr-regionbar" id="catalogue">
+        <div className="pr-rail-inner pr-rail-inner--region">
+          <span className="pr-rail-label">{t('products.choose_region', 'Region')}</span>
+          <div className="pr-chips" role="group" aria-label={t('products.choose_region', 'Region')}>
+            {regionNames.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={`pr-chip pr-chip--region ${name === region ? 'is-active' : ''}`}
+                aria-pressed={name === region}
+                onClick={() => setRegion(name)}
+              >
+                {regionLabel(name)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="pr-rail">
         <div className="pr-rail-inner">
-          <span className="pr-rail-label">{t('products.choose', 'Choose a category')}</span>
-          <div className="pr-chips" role="group" aria-label={t('products.choose', 'Choose a category')}>
+          <span className="pr-rail-label">{t('products.choose_solution', 'Solution')}</span>
+          <div className="pr-chips" role="group" aria-label={t('products.choose_solution', 'Solution')}>
             <button
               type="button"
               className={`pr-chip ${activeCode === 'all' ? 'is-active' : ''}`}
@@ -162,16 +187,16 @@ const Products = () => {
               {t('products.all', 'All brands')}
               <span className="pr-chip-count">{regionTotal}</span>
             </button>
-            {PRODUCT_CATEGORIES.map((cat) => (
+            {solutions.map((sol) => (
               <button
-                key={cat.code}
+                key={sol.slug}
                 type="button"
-                className={`pr-chip ${activeCode === cat.code ? 'is-active' : ''}`}
-                aria-current={activeCode === cat.code ? 'true' : undefined}
-                onClick={() => goToCategory(cat.code)}
+                className={`pr-chip ${activeCode === sol.slug ? 'is-active' : ''}`}
+                aria-current={activeCode === sol.slug ? 'true' : undefined}
+                onClick={() => goToCategory(sol.slug)}
               >
-                {t(`products.categories.${cat.code}.short`, cat.short)}
-                <span className="pr-chip-count">{CATEGORY_COUNTS[cat.code]}</span>
+                {sol.title}
+                <span className="pr-chip-count">{COUNTS[sol.slug]}</span>
               </button>
             ))}
           </div>
@@ -191,7 +216,7 @@ const Products = () => {
                 <span className="pr-head-mark" aria-hidden="true">
                   <SolutionIcon name={active.icon} />
                 </span>
-                <h2 className="display">{t(`products.categories.${active.code}.name`, active.name)}</h2>
+                <h2 className="display">{active.title}</h2>
               </>
             ) : (
               <h2 className="display">
@@ -201,7 +226,7 @@ const Products = () => {
           </div>
           <p className="lede side">
             {active
-              ? t(`products.categories.${active.code}.desc`, active.desc)
+              ? active.desc
               : t(
                   'products.all_desc',
                   'Thirty-four manufacturers held under formal regional agreements, with the stock, spares and engineering support behind each one.'
@@ -209,6 +234,12 @@ const Products = () => {
           </p>
         </div>
 
+        {brands.length === 0 && (
+          <p className="pr-empty">
+            {t('products.empty_region', 'No brands are listed for this solution in the selected region yet.')}{' '}
+            <Link to="/contact">{t('products.empty_cta', 'Contact us for more information.')}</Link>
+          </p>
+        )}
         <div className="pr-grid">
           {brands.map((brand) => (
             <Link key={brand.slug} to={`/products/${brand.slug}`} className="pr-card">
@@ -237,31 +268,31 @@ const Products = () => {
 
       {/* ALL CATEGORIES — the same navigation as the rail, laid out so the
           whole catalogue is visible at once rather than only in a scroller. */}
-      <section className="pr-cats" aria-label={t('products.cats_label', 'All application categories')}>
+      <section className="pr-cats" aria-label={t('products.sols_label', 'All solutions')}>
         <div className="section-head">
           <div>
-            <span className="label label--red">{t('products.cats_kicker', 'By application')}</span>
+            <span className="label label--red">{t('products.sols_kicker', 'By solution')}</span>
             <h2 className="display" style={{ marginTop: '16px' }}>
-              {t('products.cats_title_main', 'Ten places this')} <em>{t('products.cats_title_em', 'gets used')}</em>
+              {t('products.sols_title_main', 'Nine solutions,')} <em>{t('products.sols_title_em', 'one distributor')}</em>
             </h2>
           </div>
         </div>
         <div className="pr-cat-grid">
-          {PRODUCT_CATEGORIES.map((cat, i) => (
+          {solutions.map((sol, i) => (
             <Link
-              key={cat.code}
-              to={`/products/category/${cat.code}`}
-              className={`pr-cat reveal ${activeCode === cat.code ? 'is-active' : ''}`}
+              key={sol.slug}
+              to={`/products/category/${sol.slug}`}
+              className={`pr-cat reveal ${activeCode === sol.slug ? 'is-active' : ''}`}
             >
               <span className="pr-cat-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span className="pr-cat-mark" aria-hidden="true">
-                <SolutionIcon name={cat.icon} />
+                <SolutionIcon name={sol.icon} />
               </span>
-              <h3>{t(`products.categories.${cat.code}.name`, cat.name)}</h3>
-              <p>{t(`products.categories.${cat.code}.desc`, cat.desc)}</p>
+              <h3>{sol.title}</h3>
+              <p>{sol.desc}</p>
               <span className="pr-cat-foot">
-                {CATEGORY_COUNTS[cat.code]}{' '}
-                {CATEGORY_COUNTS[cat.code] === 1
+                {COUNTS[sol.slug]}{' '}
+                {COUNTS[sol.slug] === 1
                   ? t('products.brand_word', 'brand')
                   : t('products.brands_word', 'brands')}
               </span>

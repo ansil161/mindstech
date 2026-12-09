@@ -1219,7 +1219,8 @@
       "brands": "Marken im Vertrieb",
       "categories": "Anwendungskategorien",
       "support_b": "Vor Ort",
-      "support_s": "Lager & Support"
+      "support_s": "Lager & Support",
+      "solutions": "Lösungen"
     },
     "all": "Alle Marken",
     "choose": "Kategorie wählen",
@@ -1295,6 +1296,14 @@
     },
     "brands_word": "Marken",
     "brand_word": "Marke",
-    "families_word": "Produktfamilien"
+    "families_word": "Produktfamilien",
+    "choose_region": "Region",
+    "choose_solution": "Lösung",
+    "sols_label": "Alle Lösungen",
+    "sols_kicker": "Nach Lösung",
+    "sols_title_main": "Neun Lösungen,",
+    "sols_title_em": "ein Distributor",
+    "empty_region": "Für diese Lösung sind in der gewählten Region noch keine Marken gelistet.",
+    "empty_cta": "Kontaktieren Sie uns für weitere Informationen."
   }
 }

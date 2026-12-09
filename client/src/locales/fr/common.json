@@ -1219,7 +1219,8 @@
       "brands": "Marques distribuées",
       "categories": "Catégories d’application",
       "support_b": "En région",
-      "support_s": "Stock et support"
+      "support_s": "Stock et support",
+      "solutions": "Solutions"
     },
     "all": "Toutes les marques",
     "choose": "Choisir une catégorie",
@@ -1295,6 +1296,14 @@
     },
     "brands_word": "marques",
     "brand_word": "marque",
-    "families_word": "gammes de produits"
+    "families_word": "gammes de produits",
+    "choose_region": "Région",
+    "choose_solution": "Solution",
+    "sols_label": "Toutes les solutions",
+    "sols_kicker": "Par solution",
+    "sols_title_main": "Neuf solutions,",
+    "sols_title_em": "un seul distributeur",
+    "empty_region": "Aucune marque n'est encore référencée pour cette solution dans la région sélectionnée.",
+    "empty_cta": "Contactez-nous pour plus d’informations."
   }
 }

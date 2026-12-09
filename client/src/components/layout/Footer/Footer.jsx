@@ -7,7 +7,6 @@ import { useRegion } from '../../../context/RegionContext.jsx';
 import { getPublicRegionData } from '../../../api/regionApi.js';
 import { useDynamicTranslation } from '../../../hooks/useDynamicTranslation.js';
 import { getSolutionLinks } from '../../../constants/solutions.js';
-import { PRODUCT_CATEGORIES } from '../../../constants/products.js';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -90,10 +89,8 @@ const Footer = () => {
         <div className="foot-col">
           <h5>{t('navbar.products', 'Products')}</h5>
           <Link to="/products">{t('products.all', 'All brands')}</Link>
-          {PRODUCT_CATEGORIES.slice(0, 5).map((cat) => (
-            <Link key={cat.code} to={`/products/category/${cat.code}`}>
-              {t(`products.categories.${cat.code}.name`, cat.name)}
-            </Link>
+          {getSolutionLinks(t).slice(0, 5).map(({ slug, name }) => (
+            <Link key={slug} to={`/products/category/${slug}`}>{name}</Link>
           ))}
         </div>
         {/* Mirrors the navbar's Company / Resources split rather than the old

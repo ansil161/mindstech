@@ -839,3 +839,31 @@ export function getSolutionBrands(solSlug, regionSlug) {
       .sort(byName);
   return { core: pick('core'), featured: pick('featured') };
 }
+
+/** Icon for each solution vertical, for the Products page and brand pages. */
+export const SOLUTION_ICONS = {
+  'control-rooms-critical-environments': 'command',
+  'conferencing-collaboration': 'workplace',
+  'immersive-experience': 'future',
+  'broadcast-production-streaming': 'broadcast',
+  'digital-signage-dooh': 'display',
+  'professional-commercial-audio': 'venue',
+  'hospitality-guest-experience': 'hospitality',
+  'av-infrastructure': 'routing',
+  'information-and-communication-technology': 'network',
+};
+
+/** Every brand listed under a solution (core and featured), A–Z, for a region. */
+export function getBrandsBySolution(solSlug, regionSlug) {
+  if (!solSlug || solSlug === 'all') return getRegionBrands(regionSlug);
+  const { core, featured } = getSolutionBrands(solSlug, regionSlug);
+  return [...core, ...featured].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+}
+
+/** Brand count per solution slug for a region. */
+export function getSolutionCounts(regionSlug) {
+  return Object.keys(SOLUTION_BRANDS).reduce((acc, slug) => {
+    acc[slug] = getBrandsBySolution(slug, regionSlug).length;
+    return acc;
+  }, {});
+}

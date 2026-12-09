@@ -1226,7 +1226,8 @@
       "brands": "代理品牌",
       "categories": "应用类别",
       "support_b": "本地",
-      "support_s": "现货与支持"
+      "support_s": "现货与支持",
+      "solutions": "解决方案"
     },
     "all": "全部品牌",
     "choose": "选择类别",
@@ -1302,6 +1303,14 @@
     },
     "brands_word": "个品牌",
     "brand_word": "个品牌",
-    "families_word": "个产品系列"
+    "families_word": "个产品系列",
+    "choose_region": "地区",
+    "choose_solution": "解决方案",
+    "sols_label": "全部解决方案",
+    "sols_kicker": "按解决方案",
+    "sols_title_main": "九大解决方案，",
+    "sols_title_em": "一家分销商",
+    "empty_region": "所选地区暂未列出该解决方案的品牌。",
+    "empty_cta": "联系我们了解更多信息。"
   }
 }

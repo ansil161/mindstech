@@ -5,10 +5,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { whenReady } from '../../utils/pageReveal';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/common/Button/Button.jsx';
-import SolutionIcon from '../../components/common/SolutionIcons/SolutionIcons.jsx';
 import NotFound from './NotFound.jsx';
-import { getBrand, getBrandCategories, getRelatedBrands } from '../../constants/products.js';
-import { getSolutionName } from '../../constants/solutions.js';
+import { getBrand, getRelatedBrands } from '../../constants/products.js';
+import { getFallbackSolutions, getSolutionName } from '../../constants/solutions.js';
 import { useRegion } from '../../context/RegionContext.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -82,7 +81,8 @@ const ProductBrand = () => {
 
   if (!brand) return <NotFound />;
 
-  const categories = getBrandCategories(brand);
+  const solutionChips = getFallbackSolutions(t)
+    .filter((s) => brand.solutions.includes(s.slug));
   const related = getRelatedBrands(brand.slug, regionSlug);
 
   return (
@@ -102,9 +102,9 @@ const ProductBrand = () => {
             </h1>
             <p className="pb-lede">{t(`products.brands.${brand.slug}.blurb`, brand.blurb)}</p>
             <div className="pb-chips">
-              {categories.map((cat) => (
-                <Link key={cat.code} to={`/products/category/${cat.code}`} className="pb-chip">
-                  {t(`products.categories.${cat.code}.short`, cat.short)}
+              {solutionChips.map((cat) => (
+                <Link key={cat.slug} to={`/products/category/${cat.slug}`} className="pb-chip">
+                  {cat.title}
                 </Link>
               ))}
             </div>
@@ -191,29 +191,6 @@ const ProductBrand = () => {
           </div>
         </section>
       )}
-
-      {/* APPLICATIONS */}
-      <section className="pb-apps" aria-label={t('products.apps_label', 'Applications')}>
-        <div className="section-head">
-          <div>
-            <span className="label label--red">{t('products.apps_label', 'Applications')}</span>
-            <h2 className="display" style={{ marginTop: '16px' }}>
-              {t('products.apps_title_main', 'Rooms it was')} <em>{t('products.apps_title_em', 'built for')}</em>
-            </h2>
-          </div>
-        </div>
-        <div className="pb-app-grid">
-          {categories.map((cat) => (
-            <Link key={cat.code} to={`/products/category/${cat.code}`} className="pb-app reveal">
-              <span className="pb-app-mark" aria-hidden="true">
-                <SolutionIcon name={cat.icon} />
-              </span>
-              <h3>{t(`products.categories.${cat.code}.name`, cat.name)}</h3>
-              <p>{t(`products.categories.${cat.code}.desc`, cat.desc)}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="cta">
