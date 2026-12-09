@@ -98,7 +98,7 @@ const Navbar = ({ drawerOpen, setDrawerOpen }) => {
   const solutionLinks = getSolutionLinks(t);
 
   return (
-    <header ref={navRef} className="nav" id="nav">
+    <header ref={navRef} className={`nav${drawerOpen ? ' nav--drawer-open' : ''}`} id="nav">
       <div className="nav-inner">
         <Link to="/" className="logo" aria-label="Mindstec home" onClick={closeMenus}>
           <img src="/mindstec-logo-web.png" alt="Mindstec — Technology of the Future, Today" />
@@ -234,7 +234,16 @@ const Navbar = ({ drawerOpen, setDrawerOpen }) => {
             onMouseEnter={() => handleMouseEnter('region')}
             onMouseLeave={handleMouseLeave}
           >
-            <button className="nav-region" id="regionBtn" aria-label={`Change region, current region ${region}`} onClick={(e) => handleItemClick('region', e)}>
+            <button
+              className="nav-region"
+              id="regionBtn"
+              aria-label={`Change region, current region ${region}`}
+              aria-expanded={activeDropdown === 'region' ? 'true' : 'false'}
+              onClick={(e) => {
+                if (drawerOpen) setDrawerOpen(false);
+                handleItemClick('region', e);
+              }}
+            >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z" />

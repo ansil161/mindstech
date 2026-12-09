@@ -5,7 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { whenReady } from '../../utils/pageReveal';
 import Button from '../../components/common/Button/Button.jsx';
 import { useTranslation } from 'react-i18next';
-import { BRANDS, PARTNER_CATEGORY_CODES } from '../../constants/products.js';
+import { BRANDS, PARTNER_CATEGORY_CODES, getRegionBrands } from '../../constants/products.js';
+import { useRegion } from '../../context/RegionContext.jsx';
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,12 +16,14 @@ gsap.registerPlugin(ScrollTrigger);
 // two lists of the same data drift the moment one brand is added, and the logo
 // paths were already duplicated between them.
 //
-// The portfolio is global — the same brands are represented in every region.
-// (Region- and solution-specific brand lists stay on the solution detail pages.)
+// The grid follows the selected region: the regional sites show the brands the
+// Solutions and Brands sheet marks for them, Global shows the whole portfolio.
 
 const Partners = () => {
   const { t } = useTranslation();
   const [filter, setFilter] = useState('all');
+  const { regionSlug } = useRegion();
+  const brands = getRegionBrands(regionSlug);
   const containerRef = useRef(null);
   const cardsRef = useRef([]);
 
@@ -159,7 +162,7 @@ const Partners = () => {
         { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power2.out', overwrite: 'auto' }
       );
     }
-  }, [filter]);
+  }, [filter, regionSlug]);
 
   return (
     <main id="top" ref={containerRef}>
@@ -190,14 +193,14 @@ const Partners = () => {
             onClick={() => setFilter(cat.code)}
           >
             {cat.label}
-            {cat.code === 'all' && <span className="filter-count">{BRANDS.length}</span>}
+            {cat.code === 'all' && <span className="filter-count">{brands.length}</span>}
           </button>
         ))}
       </div>
 
       {/* PARTNER GRID */}
       <div className="pgrid" id="pgrid">
-        {BRANDS.map((brand, i) => {
+        {brands.map((brand, i) => {
           const isVisible = filter === 'all' || brand.cat === filter;
           return (
             // Each card now opens the brand's catalogue page. Before, the grid
@@ -211,7 +214,7 @@ const Partners = () => {
               ref={el => (cardsRef.current[i] = el)}
             >
               <div className="p-logo">
-                <span className="p-index">{brand.id}</span>
+                <span className="p-index">{String(i + 1).padStart(2, '0')}</span>
                 <img src={brand.img} alt={`${brand.name} logo`} loading="lazy" />
               </div>
               <div className="p-body">

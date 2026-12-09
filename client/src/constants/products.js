@@ -762,10 +762,37 @@ export function getCategory(code) {
   return CATEGORY_BY_CODE[code];
 }
 
-/** Brands in a category, in registry order. `'all'` returns everything. */
-export function getBrandsByCategory(code) {
-  if (!code || code === 'all') return BRANDS;
-  return BRANDS.filter((brand) => brand.categories.includes(code));
+/**
+ * Whether a region's visitors see this brand. Global and Southeast Asia (served
+ * by the Global office) see the whole portfolio; the regional sites see the
+ * brands the Solutions and Brands sheet marks for them.
+ */
+export function brandInRegion(brand, regionSlug) {
+  if (!regionSlug || ALL_BRAND_REGIONS.includes(regionSlug)) return true;
+  return brand.regions.includes(regionSlug);
+}
+
+/** The portfolio as a region sees it, in registry order. */
+export function getRegionBrands(regionSlug) {
+  return BRANDS.filter((brand) => brandInRegion(brand, regionSlug));
+}
+
+/**
+ * Brands in a category, in registry order. `'all'` returns everything; pass a
+ * region to limit it to the brands that region carries.
+ */
+export function getBrandsByCategory(code, regionSlug) {
+  const brands = getRegionBrands(regionSlug);
+  if (!code || code === 'all') return brands;
+  return brands.filter((brand) => brand.categories.includes(code));
+}
+
+/** Brand count per category for a region (all brands when no region given). */
+export function getCategoryCounts(regionSlug) {
+  return PRODUCT_CATEGORIES.reduce((acc, category) => {
+    acc[category.code] = getBrandsByCategory(category.code, regionSlug).length;
+    return acc;
+  }, {});
 }
 
 /** The categories a brand appears under, resolved to their full records. */
@@ -782,11 +809,16 @@ export const CATEGORY_COUNTS = PRODUCT_CATEGORIES.reduce((acc, category) => {
   return acc;
 }, {});
 
-/** The three brands after `slug` in registry order, wrapping around. */
-export function getRelatedBrands(slug) {
-  const i = BRANDS.findIndex((brand) => brand.slug === slug);
-  const from = i === -1 ? 0 : i;
-  return [1, 2, 3].map((offset) => BRANDS[(from + offset) % BRANDS.length]);
+/**
+ * Up to three brands after `slug` in registry order, wrapping around, from the
+ * brands the region carries.
+ */
+export function getRelatedBrands(slug, regionSlug) {
+  const pool = getRegionBrands(regionSlug).filter((brand) => brand.slug !== slug);
+  if (pool.length === 0) return [];
+  const after = pool.findIndex((brand) => BRANDS.indexOf(brand) > BRANDS.findIndex((b) => b.slug === slug));
+  const from = after === -1 ? 0 : after;
+  return [0, 1, 2].slice(0, Math.min(3, pool.length)).map((offset) => pool[(from + offset) % pool.length]);
 }
 
 /**

@@ -16,6 +16,7 @@ import SolutionIcon from '../../components/common/SolutionIcons/SolutionIcons.js
 import { getFallbackSolutions, getSolutionMeta } from '../../constants/solutions.js';
 import WaveBackdrop from '../../components/common/WaveBackdrop/WaveBackdrop.jsx';
 import { BRAND_STRIP, STRIP_SLOT_W, stripLogoSize, stripLogoSrc } from '../../constants/brandStrip.js';
+import { brandInRegion, getBrand } from '../../constants/products.js';
 import { safeFromTo } from '../../utils/gsapSafe';
 import {
   ACTIVE_OFFICES,
@@ -212,6 +213,22 @@ const Home = () => {
   // section never renders a heading above an empty grid. The category chip is
   // resolved from i18n either way, so an API-backed card and a fallback card
   // look identical.
+  // Logo strip for the selected region. A regional site carries fewer brands
+  // than the strip is wide, so the list repeats until it fills at least two
+  // screens' worth; the track still loops seamlessly because it scrolls by
+  // exactly one copy.
+  const stripBrands = useMemo(() => {
+    const inRegion = BRAND_STRIP.filter((s) => {
+      const brand = getBrand(s.slug === 'netgear' ? 'netgear-av' : s.slug);
+      return !brand || brandInRegion(brand, regionSlug);
+    });
+    const list = inRegion.length ? inRegion : BRAND_STRIP;
+    const minCount = 20;
+    const out = [];
+    while (out.length < minCount) out.push(...list);
+    return out;
+  }, [regionSlug]);
+
   const solutionRows = (solutions.length ? solutions : getFallbackSolutions(t))
     .map((sol) => ({ ...sol, cat: getSolutionMeta(t, sol.slug)?.cat }));
 
@@ -1100,17 +1117,17 @@ const Home = () => {
         </div>
       </section>
 
-      {/* BRAND TICKER STRIP */}
+      {/* BRAND TICKER STRIP — the selected region's brands */}
       <div className="strip" aria-label="Represented manufacturers">
         <div className="strip-track">
           {/* Listed twice for the seamless loop (the track scrolls -50%); the
               second copy is hidden from assistive tech. */}
           {[false, true].map((isCopy) =>
-            BRAND_STRIP.map((brand) => {
+            stripBrands.map((brand, n) => {
               const { width, height } = stripLogoSize(brand.ratio);
               return (
                 <span
-                  key={`${isCopy ? 'copy-' : ''}${brand.slug}`}
+                  key={`${isCopy ? 'copy-' : ''}${brand.slug}-${n}`}
                   className="strip-logo"
                   aria-hidden={isCopy || undefined}
                 >

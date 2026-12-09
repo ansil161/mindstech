@@ -7,12 +7,13 @@ import { useTranslation } from 'react-i18next';
 import Button from '../../components/common/Button/Button.jsx';
 import SolutionIcon from '../../components/common/SolutionIcons/SolutionIcons.jsx';
 import {
-  BRANDS,
-  CATEGORY_COUNTS,
   PRODUCT_CATEGORIES,
   getBrandsByCategory,
   getCategory,
+  getCategoryCounts,
+  getRegionBrands,
 } from '../../constants/products.js';
+import { useRegion } from '../../context/RegionContext.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +41,11 @@ const Products = () => {
   // An unknown category in the URL falls back to the full list rather than
   // rendering an empty grid under a heading for a category that doesn't exist.
   const activeCode = active ? active.code : 'all';
-  const brands = useMemo(() => getBrandsByCategory(activeCode), [activeCode]);
+  // Brands, totals and category counts all follow the selected region.
+  const { regionSlug } = useRegion();
+  const brands = useMemo(() => getBrandsByCategory(activeCode, regionSlug), [activeCode, regionSlug]);
+  const regionTotal = useMemo(() => getRegionBrands(regionSlug).length, [regionSlug]);
+  const CATEGORY_COUNTS = useMemo(() => getCategoryCounts(regionSlug), [regionSlug]);
 
   useEffect(() => {
     document.title = active
@@ -129,7 +134,7 @@ const Products = () => {
 
       <div className="prhero-meta">
         <div className="fact">
-          <b>{BRANDS.length}</b>
+          <b>{regionTotal}</b>
           <span>{t('products.meta.brands', 'Brands distributed')}</span>
         </div>
         <div className="fact">
@@ -155,7 +160,7 @@ const Products = () => {
               onClick={() => goToCategory('all')}
             >
               {t('products.all', 'All brands')}
-              <span className="pr-chip-count">{BRANDS.length}</span>
+              <span className="pr-chip-count">{regionTotal}</span>
             </button>
             {PRODUCT_CATEGORIES.map((cat) => (
               <button

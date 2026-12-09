@@ -45,6 +45,27 @@ const Drawer = ({ drawerOpen, setDrawerOpen }) => {
       id="drawer"
       aria-hidden={!drawerOpen}
     >
+      {/* Region switcher first: on a phone this is the only place to change
+          region, and at the bottom of a long menu nobody found it. */}
+      <div className="drawer-picker drawer-picker--top">
+        <span className="drawer-picker-label">
+          {t('navbar.select_region', 'Select region')}
+          <strong>{regionLabel(region)}</strong>
+        </span>
+        <div className="drawer-chips drawer-chips--row">
+          {allRegions && allRegions.length > 0
+            ? allRegions.map((r) => (
+                <React.Fragment key={r.name}>
+                  {regionButton(r.name)}
+                  {r.sub_regions && r.sub_regions.map((sub) => regionButton(sub.name, true))}
+                </React.Fragment>
+              ))
+            : ['Global', 'India', 'Middle East', 'Africa', 'Southeast Asia', 'Europe'].map((r) =>
+                regionButton(r),
+              )}
+        </div>
+      </div>
+
       <NavLink to="/" end onClick={close}>{t('navbar.home')}</NavLink>
 
       <span className="drawer-group">{t('navbar.company', 'Company')}</span>
@@ -82,26 +103,6 @@ const Drawer = ({ drawerOpen, setDrawerOpen }) => {
           <path d="M7 17L17 7M9 7h8v8" />
         </svg>
       </NavLink>
-
-      {/* Region switcher — changes region only. */}
-      <div className="drawer-picker">
-        <span className="drawer-picker-label">
-          {t('navbar.select_region', 'Select region')}
-          <strong>{regionLabel(region)}</strong>
-        </span>
-        <div className="drawer-chips">
-          {allRegions && allRegions.length > 0
-            ? allRegions.map((r) => (
-                <React.Fragment key={r.name}>
-                  {regionButton(r.name)}
-                  {r.sub_regions && r.sub_regions.map((sub) => regionButton(sub.name, true))}
-                </React.Fragment>
-              ))
-            : ['Global', 'India', 'Middle East', 'Africa', 'Southeast Asia', 'Europe'].map((r) =>
-                regionButton(r),
-              )}
-        </div>
-      </div>
 
       {/* Language switcher — independent of region. */}
       <div className="drawer-picker">

@@ -9,6 +9,7 @@ import SolutionIcon from '../../components/common/SolutionIcons/SolutionIcons.js
 import NotFound from './NotFound.jsx';
 import { getBrand, getBrandCategories, getRelatedBrands } from '../../constants/products.js';
 import { getSolutionName } from '../../constants/solutions.js';
+import { useRegion } from '../../context/RegionContext.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,6 +27,7 @@ gsap.registerPlugin(ScrollTrigger);
  * brand was dropped.
  */
 const ProductBrand = () => {
+  const { regionSlug } = useRegion();
   const { brand: slug } = useParams();
   const { t } = useTranslation();
   const containerRef = useRef(null);
@@ -81,7 +83,7 @@ const ProductBrand = () => {
   if (!brand) return <NotFound />;
 
   const categories = getBrandCategories(brand);
-  const related = getRelatedBrands(brand.slug);
+  const related = getRelatedBrands(brand.slug, regionSlug);
 
   return (
     <main id="top" ref={containerRef}>
@@ -239,7 +241,8 @@ const ProductBrand = () => {
         </div>
       </section>
 
-      {/* OTHER BRANDS */}
+      {/* OTHER BRANDS — from the selected region's portfolio */}
+      {related.length > 0 && (
       <section className="pb-next" aria-label={t('products.next_label', 'Other brands')}>
         <div className="section-head">
           <div>
@@ -258,6 +261,7 @@ const ProductBrand = () => {
           ))}
         </div>
       </section>
+      )}
     </main>
   );
 };

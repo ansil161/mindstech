@@ -995,6 +995,13 @@ blockquote {
   border-top: 1px solid var(--line-soft);
 }
 
+.drawer .drawer-picker.drawer-picker--top {
+  margin-top: 0;
+  margin-bottom: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .drawer-picker-label {
   display: flex;
   align-items: baseline;
@@ -4840,6 +4847,27 @@ blockquote {
   max-width: 44ch;
 }
 
+@media (max-width: 760px) {
+  .pillar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 30px var(--pad);
+  }
+
+  .vm {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .vm-cell:last-child {
+    border-bottom: none;
+  }
+}
+
 .team {
   padding: var(--section-y) 0;
 }
@@ -7128,7 +7156,13 @@ blockquote {
   }
 
   .pj-tabs {
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
+  }
+
+  .pj-tab {
+    flex: 0 0 auto;
   }
 
   .bsearch {
@@ -7850,6 +7884,45 @@ footer {
      again — no reason to keep it at the squeezed 1200px size. */
   .logo img {
     height: 62px;
+  }
+}
+
+/* Below the burger breakpoint the region pill stays in the bar, showing the
+   current region, so a phone visitor can see and change it without digging
+   through the menu. Declared after the rule above that hides the desktop
+   controls, so it wins. */
+@media (max-width: 1080px) {
+  .nav-cta .nav-region {
+    display: flex;
+    padding: 8px 10px;
+    min-height: 40px;
+  }
+
+  .nav-cta .nav-region #regionLabel {
+    display: block;
+    max-width: 96px;
+  }
+
+  /* The region list drops from the pill; keep it on screen on a phone. */
+  .nav-cta .sub {
+    max-width: calc(100vw - 2 * var(--pad));
+  }
+
+  /* With the menu open the page scrolls under the bar; make the bar solid so
+     the logo never sits on top of menu text. */
+  .nav--drawer-open .nav-inner {
+    background: var(--ink);
+    border-color: var(--line-soft);
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-cta .nav-region #regionLabel {
+    max-width: 72px;
+  }
+
+  .nav-cta .nav-region {
+    padding: 8px;
   }
 }
 
