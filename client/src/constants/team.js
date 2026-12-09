@@ -165,18 +165,29 @@ export const getTeamMember = (slug) =>
  */
 const GLOBAL_TEAM = ['Syed Abdul Wahab', 'Sabarishan N.'];
 
+/** Shown at the top of every region's team, not just Global and India. */
+const EVERY_REGION_TEAM = ['Syed Abdul Wahab'];
+
 /**
  * The roster for a region's About page:
  *   global          leadership only (GLOBAL_TEAM)
- *   middle-east,    that office's team (REGIONAL_TEAMS)
+ *   middle-east,    EVERY_REGION_TEAM, then that office's team (REGIONAL_TEAMS)
  *   africa, europe
  *   india           the India roster (STATIC_TEAM)
  *   anything else   leadership, as Global
  * CMS members (admin Team tab) are merged into the India roster as before.
  */
 export const teamForRegion = (regionSlug, apiTeam = []) => {
-  if (REGIONAL_TEAMS[regionSlug]) return REGIONAL_TEAMS[regionSlug];
   const india = mergeTeam(STATIC_TEAM, apiTeam);
+  if (REGIONAL_TEAMS[regionSlug]) {
+    // Leaders in EVERY_REGION_TEAM head every regional roster as well.
+    const everywhere = new Set(EVERY_REGION_TEAM.map(nameKey));
+    const regional = REGIONAL_TEAMS[regionSlug];
+    const leads = india.filter(
+      (m) => everywhere.has(nameKey(m.name)) && !regional.some((r) => nameKey(r.name) === nameKey(m.name)),
+    );
+    return [...leads, ...regional];
+  }
   if (regionSlug === 'india') return india;
   const allowed = new Set(GLOBAL_TEAM.map(nameKey));
   return india.filter((m) => allowed.has(nameKey(m.name)));
