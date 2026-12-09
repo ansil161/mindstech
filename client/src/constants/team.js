@@ -11,7 +11,7 @@
 const photo = (file) => encodeURI(`/team/${file}`);
 
 export const STATIC_TEAM = [
-  { id: 'static-1', name: 'Syed Abdul Wahab', role: 'Founder & CEO', photo: photo('01 - Syed Abdul Wahab.jpeg') },
+  { id: 'static-1', name: 'Syed Abdul Wahab', role: 'Founder & CEO', photo: `${photo('01 - Syed Abdul Wahab.jpeg')}?v=2` },
   { id: 'static-2', name: 'Sabarishan N.', role: 'Managing Director', photo: photo('02 - Sabarishan N.jpg') },
   { id: 'static-3', name: 'Manasa Iyer', role: 'Admin & Finance Director', photo: photo('03 - Manasa Iyer.jpeg') },
   { id: 'static-4', name: 'Karthikeyan Sekar', role: 'Regional Manager, Sales - South', photo: photo('04 - Karthikeyan Sekar.jpeg') },
